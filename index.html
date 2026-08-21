@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walmart Q2 FY27 · อ่านงบด้วยภาพ</title>
+<style>
+/* self-hosted IBM Plex Sans Thai Looped: one superfamily covers Thai + Latin */
+@font-face{font-family:'Plex Thai';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plex-thai-looped-thai-400.woff2) format('woff2');unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;}
+@font-face{font-family:'Plex Thai';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plex-thai-looped-latin-400.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Plex Thai';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/plex-thai-looped-thai-600.woff2) format('woff2');unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;}
+@font-face{font-family:'Plex Thai';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/plex-thai-looped-latin-600.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Plex Thai';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/plex-thai-looped-thai-700.woff2) format('woff2');unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;}
+@font-face{font-family:'Plex Thai';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/plex-thai-looped-latin-700.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+/* ────────────────────────────────────────────────────────────
+   TOKENS. Palette is the validated dataviz reference instance
+   (colorblind-safe in both modes). One accent: blue. Red is
+   reserved for loss/status only. Radius rule: panel 14, data-end 4,
+   pill 999, rules 0.
+   ──────────────────────────────────────────────────────────── */
+:root{
+  color-scheme: light;
+  --page:#f4f3ef; --surface:#fcfcfb; --sunk:#eceae3;
+  --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --hair:rgba(11,11,11,.11);
+  --blue:#2a78d6; --orange:#eb6834; --dim:#c3c2b7;
+  --good:#0ca30c; --bad:#d03b3b;
+  --wash:rgba(42,120,214,.075); --washbad:rgba(208,59,59,.07);
+  --r-panel:14px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme: dark;
+  --page:#0d0d0d; --surface:#1a1a19; --sunk:#141413;
+  --ink:#ffffff; --ink2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --hair:rgba(255,255,255,.11);
+  --blue:#3987e5; --orange:#d95926; --dim:#52514e;
+  --good:#0ca30c; --bad:#d03b3b;
+  --wash:rgba(57,135,229,.12); --washbad:rgba(208,59,59,.13);
+}}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --page:#0d0d0d; --surface:#1a1a19; --sunk:#141413;
+  --ink:#ffffff; --ink2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --hair:rgba(255,255,255,.11);
+  --blue:#3987e5; --orange:#d95926; --dim:#52514e;
+  --good:#0ca30c; --bad:#d03b3b;
+  --wash:rgba(57,135,229,.12); --washbad:rgba(208,59,59,.13);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--page); color:var(--ink);
+  font-family:'Plex Thai',system-ui,-apple-system,"Segoe UI","Leelawadee UI",sans-serif;
+  font-size:16.5px; line-height:1.72; overflow-x:hidden;
+}
+.w{max-width:1060px;margin:0 auto;padding:0 24px}
+.narrow{max-width:66ch}
+p{margin:0 0 15px}
+strong,b{font-weight:600}
+
+/* Reveal on scroll: storytelling, each move lands as the reader arrives.
+   Hiding is gated on .js so the page is fully readable without scripts,
+   and never hidden for print. A timer failsafe in the script covers the
+   case where IntersectionObserver does not fire (headless capture, hidden tab). */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .62s cubic-bezier(.16,1,.3,1),transform .62s cubic-bezier(.16,1,.3,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+@media print{.js .rv{opacity:1;transform:none}}
+
+/* ── HERO ─────────────────────────────────────────── */
+.hero{padding:70px 0 0}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 18px}
+h1{font-size:clamp(32px,6vw,58px);line-height:1.22;letter-spacing:-.03em;font-weight:700;margin:0 0 20px;max-width:16ch}
+.dek{font-size:clamp(16.5px,2.2vw,19.5px);line-height:1.62;color:var(--ink2);max-width:54ch;margin:0 0 44px}
+
+.collide{display:grid;grid-template-columns:1.4fr .85fr;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+@media (max-width:820px){.collide{grid-template-columns:1fr}}
+.col-a{padding:32px 40px 32px 0}
+.col-b{padding:32px 0 32px 40px;border-left:1px solid var(--hair);display:flex;flex-direction:column;justify-content:center}
+@media (max-width:820px){
+  .col-a{padding:28px 0}
+  .col-b{padding:28px 0;border-left:0;border-top:1px solid var(--hair)}
+}
+.lbl{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 18px}
+.wins{list-style:none;margin:0;padding:0}
+.wins li{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--hair)}
+.wins li:last-child{border-bottom:0}
+.wins .n{font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--blue);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wins .t{font-size:14.5px;color:var(--ink2);line-height:1.5}
+.drop{font-size:clamp(44px,8.6vw,70px);font-weight:700;letter-spacing:-.035em;line-height:1;color:var(--bad)}
+.dropsub{font-size:14.5px;color:var(--ink2);margin-top:14px;line-height:1.62}
+.dropsub b{color:var(--ink)}
+
+/* ── SECTION SHELL ────────────────────────────────── */
+section{padding:72px 0}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:600;margin:0 0 14px}
+h2{font-size:clamp(23px,3.7vw,34px);line-height:1.28;letter-spacing:-.024em;font-weight:600;margin:0 0 16px;max-width:21ch}
+h3{font-size:18px;font-weight:600;letter-spacing:-.012em;margin:0 0 10px}
+.lede{font-size:17px;line-height:1.68;color:var(--ink2);max-width:58ch;margin:0 0 34px}
+
+/* ── FIGURE ───────────────────────────────────────── */
+figure{margin:0}
+.fig{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r-panel);padding:26px 28px 20px;position:relative}
+.fig-t{font-size:15.5px;font-weight:600;margin:0 0 4px;letter-spacing:-.008em}
+.fig-s{font-size:13px;color:var(--muted);margin:0 0 20px;line-height:1.5}
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 0;font-size:13px;color:var(--ink2)}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:11px;height:11px;border-radius:3px;flex:none}
+.note{font-size:13.5px;color:var(--muted);margin:14px 0 0;line-height:1.62}
+.note b{color:var(--ink2)}
+.tip{position:absolute;pointer-events:none;opacity:0;transition:opacity .1s;background:var(--ink);color:var(--page);
+  padding:8px 12px;border-radius:8px;font-size:12.5px;line-height:1.5;z-index:9;transform:translate(-50%,-120%);
+  font-variant-numeric:tabular-nums;max-width:260px}
+.hit{fill:transparent;outline:none}
+.hit:focus-visible{fill:var(--wash)}
+details.tv{margin-top:14px;border-top:1px solid var(--hair);padding-top:10px}
+details.tv summary{cursor:pointer;font-size:12.5px;color:var(--muted);list-style:none;user-select:none;padding:3px 0}
+details.tv summary::-webkit-details-marker{display:none}
+details.tv summary::before{content:"\25B8  ";color:var(--axis)}
+details.tv[open] summary::before{content:"\25BE  "}
+.tbl{overflow-x:auto;margin-top:10px}
+.tbl table{border-collapse:collapse;width:100%;min-width:380px;font-size:14px}
+.tbl th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--axis);font-size:11.5px;
+  text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;white-space:nowrap}
+.tbl td{padding:8px 10px;border-bottom:1px solid var(--hair)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .n{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ── MISS CARDS · layout family: two-up confrontation ── */
+.miss{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:760px){.miss{grid-template-columns:1fr}}
+.mcard{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r-panel);padding:26px 28px 24px}
+.mcard .cap{font-size:13px;color:var(--muted);margin:0 0 16px}
+.mrow{display:flex;align-items:flex-end;gap:26px;margin-bottom:16px}
+.mbig{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.mexp{font-size:20px;font-weight:600;color:var(--muted);letter-spacing:-.02em;line-height:1;padding-bottom:5px;font-variant-numeric:tabular-nums}
+.mexp small{display:block;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:600;margin-bottom:6px}
+.mgap{font-size:14px;color:var(--bad);font-weight:600;margin-bottom:12px}
+.mtxt{font-size:14.5px;color:var(--ink2);line-height:1.62;margin:0}
+
+/* ── FLOW · layout family: allocation diagram ─────── */
+.flowwrap{background:var(--sunk);border-radius:var(--r-panel);padding:28px 28px 22px;border:1px solid var(--hair);position:relative}
+
+/* ── TWO SPEED · layout family: split with rule ───── */
+.speed{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--hair);border-radius:var(--r-panel);overflow:hidden}
+@media (max-width:760px){.speed{grid-template-columns:1fr}}
+.sp{padding:28px 30px}
+.sp+.sp{border-left:1px solid var(--hair)}
+@media (max-width:760px){.sp+.sp{border-left:0;border-top:1px solid var(--hair)}}
+.sp .cap{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 18px}
+.sp .huge{font-size:clamp(36px,4.7vw,47px);font-weight:700;letter-spacing:-.03em;line-height:1.16;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.sp .huge.b{color:var(--blue)}
+.sp .huge.d{color:var(--muted)}
+.sp .cx{font-size:14px;color:var(--ink2);line-height:1.6;margin:0 0 20px}
+.minirow{display:flex;justify-content:space-between;font-size:13.5px;padding:7px 0;border-bottom:1px solid var(--hair);gap:14px}
+.minirow:last-child{border-bottom:0}
+.minirow span:last-child{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+
+/* ── QUOTE ────────────────────────────────────────── */
+.q{border-left:2px solid var(--blue);padding:4px 0 4px 24px;margin:34px 0;max-width:60ch}
+.q p{font-size:17.5px;line-height:1.62;color:var(--ink);margin:0 0 12px}
+.q cite{font-style:normal;font-size:13px;color:var(--muted)}
+
+/* ── CALLOUT ──────────────────────────────────────── */
+.co{background:var(--wash);border-left:3px solid var(--blue);border-radius:0 12px 12px 0;padding:20px 24px;margin:30px 0}
+.co.warn{background:var(--washbad);border-left-color:var(--bad)}
+.co .h{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--blue);margin:0 0 9px}
+.co.warn .h{color:var(--bad)}
+.co p{margin:0;font-size:15.5px;line-height:1.68}
+
+/* ── BALANCE · layout family: opposed columns ─────── */
+.bal{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.bal{grid-template-columns:1fr}}
+.bcol{border-radius:var(--r-panel);padding:26px 28px;border:1px solid var(--hair);background:var(--surface)}
+.bcol.up{border-top:3px solid var(--blue)}
+.bcol.dn{border-top:3px solid var(--bad)}
+.bcol h3{margin:0 0 4px}
+.bcol .cap{font-size:13px;color:var(--muted);margin:0 0 20px}
+.bcol ol{list-style:none;counter-reset:b;margin:0;padding:0}
+.bcol li{counter-increment:b;position:relative;padding:0 0 15px 30px;font-size:14.5px;line-height:1.6}
+.bcol li:last-child{padding-bottom:0}
+.bcol li::before{content:counter(b);position:absolute;left:0;top:2px;font-size:11.5px;font-weight:600;
+  color:var(--muted);width:19px;height:19px;border-radius:999px;border:1px solid var(--hair);
+  display:grid;place-items:center;font-variant-numeric:tabular-nums}
+
+/* ── TIMELINE · layout family: horizontal track ───── */
+.track{height:1px;background:var(--hair);position:relative;margin:0 0 26px}
+.track i{position:absolute;top:-3.5px;width:8px;height:8px;border-radius:999px;background:var(--blue)}
+.tl{display:grid;grid-template-columns:repeat(3,1fr)}
+@media (max-width:760px){.tl{grid-template-columns:1fr}.track{display:none}}
+.tstop{padding:0 26px 0 0}
+.tstop+.tstop{padding-left:26px;border-left:1px solid var(--hair)}
+@media (max-width:760px){
+  .tstop{padding:0 0 22px}
+  .tstop+.tstop{padding-left:0;border-left:0;border-top:1px solid var(--hair);padding-top:22px}
+}
+.tstop .when{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.02em;margin:0 0 6px}
+.tstop .what{font-size:16px;font-weight:600;margin:0 0 8px;letter-spacing:-.01em;line-height:1.4}
+.tstop .why{font-size:14px;color:var(--ink2);line-height:1.58;margin:0}
+
+/* ── FOOT ─────────────────────────────────────────── */
+.src{font-size:14px;color:var(--ink2);line-height:1.8}
+.src ol{padding-left:20px;margin:14px 0 0}
+.src li{margin-bottom:6px}
+.disc{background:var(--sunk);border:1px solid var(--hair);border-radius:var(--r-panel);padding:20px 24px;font-size:14.5px;color:var(--ink2);line-height:1.66}
+.disc b{color:var(--ink)}
+.pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.05em;padding:2px 8px;border-radius:999px;
+  border:1px solid currentColor;vertical-align:middle;margin-right:6px;white-space:nowrap}
+.pill.calc{color:var(--orange)}
+footer{padding:32px 0 70px;border-top:1px solid var(--hair);color:var(--muted);font-size:13.5px}
+hr.rule{border:0;border-top:1px solid var(--hair);margin:0}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO : the paradox ══ -->
+<header class="hero">
+  <div class="w">
+    <p class="kicker">Walmart · ไตรมาส 2 ปีงบ 2570 · ปิดตลาด 20 สิงหาคม 2569</p>
+    <h1>งบดีที่สุดในรอบสามปี แล้วหุ้นร่วงหนักที่สุดในรอบหลายปี</h1>
+    <p class="dek">ทำไมตลาดถึงเทขายบริษัทที่เพิ่งทำได้เกินคาดทุกบรรทัด และปรับเป้าทั้งปีขึ้น อ่านคำตอบจากภาพทีละชั้น</p>
+  </div>
+  <div class="w">
+    <div class="collide">
+      <div class="col-a">
+        <p class="lbl">สิ่งที่บริษัททำได้ในไตรมาสนี้</p>
+        <ul class="wins">
+          <li><span class="n">$187.9B</span><span class="t">รายได้ โต 5.9% เกินที่ตลาดคาด</span></li>
+          <li><span class="n">$0.81</span><span class="t">กำไรต่อหุ้น โต 19% ตลาดคาดไว้ $0.74</span></li>
+          <li><span class="n">+23%</span><span class="t">eCommerce ทั่วโลก ไตรมาสที่ 10 ติดกันที่สหรัฐโตเกิน 20%</span></li>
+          <li><span class="n">ปรับขึ้น</span><span class="t">เป้ายอดขายและกำไรทั้งปี ทั้งที่แบกต้นทุนน้ำมันเพิ่มกว่า $2 พันล้าน</span></li>
+        </ul>
+      </div>
+      <div class="col-b">
+        <p class="lbl">สิ่งที่ตลาดทำกับหุ้น</p>
+        <div class="drop">−9.15%</div>
+        <p class="dropsub">$114.30 ลงมาที่ <b>$103.84</b> ในวันเดียว<br>มูลค่าตลาดหายไป <b>$83 พันล้าน</b> <span class="pill calc">คำนวณเอง</span></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══ 1 : the two lines ══ -->
+<section>
+  <div class="w">
+    <h2>ทั้งหมดนี้พังเพราะตัวเลขสองบรรทัด</h2>
+    <p class="lede">ไม่ใช่กำไร ไม่ใช่รายได้ แต่เป็นสองบรรทัดที่บอกเรื่อง<strong>อนาคต</strong> และทั้งคู่พลาดเป้าที่ตลาดตั้งไว้</p>
+
+    <div class="miss rv">
+      <div class="mcard">
+        <p class="cap">ยอดขายสาขาเดิมในสหรัฐ ไตรมาสนี้</p>
+        <div class="mrow">
+          <div class="mbig">+2.6%</div>
+          <div class="mexp"><small>ตลาดคาด</small>~3.8%</div>
+        </div>
+        <div class="mgap">ต่ำกว่าคาด 1.2 จุด และชะลอจาก 4.1% ไตรมาสก่อน</div>
+        <p class="mtxt">ช้าที่สุดในรอบราวหกปี ตลาดอ่านว่าเครื่องยนต์หลักกำลังดับ</p>
+      </div>
+      <div class="mcard">
+        <p class="cap">เป้ากำไรต่อหุ้น ไตรมาสหน้า</p>
+        <div class="mrow">
+          <div class="mbig">$0.63</div>
+          <div class="mexp"><small>ตลาดคาด</small>$0.68</div>
+        </div>
+        <div class="mgap">ต่ำกว่าคาด 7% นี่คือหมัดที่ทำให้ร่วงจริง</div>
+        <p class="mtxt">ช่วงที่ให้คือ $0.62 ถึง $0.64 เท่ากับชี้เป้ากำไรไตรมาสหน้าโตแค่ 2 ถึง 4%</p>
+      </div>
+    </div>
+
+    <div class="co warn rv">
+      <p class="h">คำถามของรายงานนี้</p>
+      <p>ตัวเลขสองบรรทัดนี้บอกว่าธุรกิจแผ่วลงจริง หรือบอกว่าตัวเลขถูกรบกวนจากเหตุการณ์ที่เกิดครั้งเดียว สองคำตอบนี้นำไปสู่ข้อสรุปเรื่องราคาคนละทาง</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ══ 2 : the windfall ══ -->
+<section>
+  <div class="w">
+    <p class="eyebrow">ชั้นที่หนึ่ง</p>
+    <h2>กำไรที่รายงานมีของแถมก้อนใหญ่ปนอยู่</h2>
+    <p class="lede">20 กุมภาพันธ์ 2569 ศาลสูงสหรัฐตัดสิน 6 ต่อ 3 ว่าภาษีศุลกากรที่เก็บภายใต้กฎหมาย IEEPA ไม่ชอบด้วยกฎหมาย ศุลกากรเริ่มจ่ายเงินคืนให้ผู้นำเข้าตั้งแต่ต้นเดือนมีนาคม</p>
+
+    <div class="flowwrap rv">
+      <p class="fig-t">เงินคืนภาษี $2.9 พันล้าน ไปไหนบ้าง</p>
+      <p class="fig-s">Walmart ได้รับมาแล้วเกือบทั้งหมดในไตรมาสนี้ คิดเป็นราว 0.5% ของยอดขายสหรัฐทั้งปี</p>
+      <svg id="flow" class="chart" role="img" aria-label="แผนภาพการกระจายเงินคืนภาษี 2.9 พันล้านดอลลาร์ ออกเป็นกำไร 0.5 พันล้านและราคาที่ลดลง 2.4 พันล้าน"></svg>
+      <p class="note"><span class="pill calc">คำนวณเอง</span> การแบ่ง $0.5B กับ $2.4B คำนวณจากตัวเลข 750 basis points ที่ CFO ระบุ คูณฐาน operating income ไตรมาสเดียวกันปีก่อนราว $7.3 พันล้าน ส่วนที่เหลือคือยอดที่บริษัทบอกว่ากำลังทยอยลงไปในราคาสินค้าครึ่งปีหลัง</p>
+    </div>
+
+    <div class="q rv">
+      <p>“Operating income เติบโตโดยมีประโยชน์สุทธิราว 750 basis points จากเงินคืนภาษีที่ได้รับในไตรมาส 2 ถ้าตัดส่วนนี้ออก การเติบโตที่แท้จริงอยู่ที่ปลายบนของช่วงที่เราให้ไว้คือ 7 ถึง 10%”</p>
+      <cite>John David Rainey, CFO · การประชุมนักวิเคราะห์ 20 ส.ค. 2569 แปลจากต้นฉบับ</cite>
+    </div>
+
+    <figure class="fig rv">
+      <p class="fig-t">Operating income โตเท่าไหร่กันแน่</p>
+      <p class="fig-s">อัตราเติบโตเทียบปีก่อน ปรับรายการพิเศษและตัดผลค่าเงินออกแล้ว หน่วยเปอร์เซ็นต์</p>
+      <svg id="c1" class="chart" role="img" aria-label="แผนภูมิแท่งเปรียบเทียบอัตราเติบโต operating income สี่แบบ"></svg>
+      <p class="note">ตัวเลขที่ควรใช้ประเมินธุรกิจคือ <b>ไตรมาส 2 กับ 3 รวมกัน เฉลี่ยราว 10% ต่อไตรมาส</b> ไม่ใช่ 17.4% ของไตรมาสนี้ หรือ 3.0% ของไตรมาสหน้าแยกกัน</p>
+      <details class="tv"><summary>ดูเป็นตาราง</summary>
+        <div class="tbl"><table>
+          <thead><tr><th>รายการ</th><th class="n">%</th><th>ที่มา</th></tr></thead>
+          <tbody>
+            <tr><td>ไตรมาส 2 ที่รายงาน</td><td class="n">17.4</td><td>งบ</td></tr>
+            <tr><td>ไตรมาส 2 หักเงินคืนภาษี 750bps</td><td class="n">9.9</td><td>คำนวณจากคำพูด CFO</td></tr>
+            <tr><td>ไตรมาส 2 กับ 3 เฉลี่ย</td><td class="n">10.0</td><td>CFO ระบุเอง</td></tr>
+            <tr><td>เป้าไตรมาส 3 กลางช่วง</td><td class="n">3.0</td><td>งบ</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+    </figure>
+
+    <div class="co rv">
+      <p class="h">แปลว่าอย่างไร</p>
+      <p>เป้าไตรมาสหน้าที่ดูอ่อน <b>ไม่ได้แปลว่ากำไรหด</b> แต่เป็นผลจากการที่บริษัทตัดสินใจเอาเงินก้อนพิเศษไปทุ่มลดราคา จำนวน rollback พุ่งจาก 7,200 รายการเป็น <b>11,000 รายการ</b> เทียบกับระดับปกติราว 5,000 รายการ นี่คือการซื้อส่วนแบ่งตลาดด้วยเงินที่ได้มาฟรี</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ══ 3 : the bridge ══ -->
+<section>
+  <div class="w">
+    <p class="eyebrow">ชั้นที่สอง</p>
+    <h2>ยอดขายที่หายไป 2 จุด หายไปที่ไหน</h2>
+    <p class="lede">จาก 4.6% เมื่อปีก่อน เหลือ 2.6% ปีนี้ ไล่ทีละก้อนแล้วเกือบทั้งหมดกระจุกอยู่ในหมวดเดียว</p>
+
+    <figure class="fig rv">
+      <p class="fig-t">สะพานเชื่อมยอดขายสาขาเดิม จากปีก่อนมาปีนี้</p>
+      <p class="fig-s">ไตรมาส 2 ปีงบ 2569 เทียบไตรมาส 2 ปีงบ 2570 ไม่รวมน้ำมัน หน่วยจุดเปอร์เซ็นต์</p>
+      <svg id="bridge" class="chart" role="img" aria-label="แผนภูมิสะพานแสดงการลดลงของยอดขายสาขาเดิมจาก 4.6 เปอร์เซ็นต์ เหลือ 2.6 เปอร์เซ็นต์"></svg>
+      <p class="note"><b>1.75 จุดจาก 2 จุด มาจากหมวดสุขภาพและยาล้วน ๆ</b> เหลือส่วนที่อธิบายไม่ได้เพียงราว 0.25 จุด <span class="pill calc">คำนวณเอง</span> ก้อนสุดท้ายคือผลต่างที่งบไม่ได้แจกแจง</p>
+      <details class="tv"><summary>ที่มาของแต่ละก้อน</summary>
+        <p class="note"><b>กฎ maximum fair price</b> มีผล 1 มกราคม 2569 บังคับลดราคายาบางรายการ บวกการย้ายจากยาต้นแบบไปยาสามัญ บริษัทระบุผลกระทบไตรมาสนี้ที่ 125 basis points และปรับประมาณการทั้งปีขึ้นจาก 100 เป็น 125 basis points</p>
+        <p class="note"><b>ยากลุ่ม GLP-1</b> เคยเป็นลมส่งราว 100 basis points ในทั้งปีงบ 2568 และ 2569 ปีนี้เหลือราวครึ่งเดียว เพราะจำนวนใบสั่งยาที่โตถูกหักล้างด้วยราคาและส่วนผสมของยอดขาย</p>
+      </details>
+    </figure>
+
+    <figure class="fig rv" style="margin-top:26px">
+      <p class="fig-t">คนมาน้อยลง หรือซื้อน้อยลง</p>
+      <p class="fig-s">แยกยอดขายสาขาเดิมออกเป็นจำนวนครั้งซื้อกับยอดต่อบิล หน่วยเปอร์เซ็นต์</p>
+      <svg id="c2" class="chart" role="img" aria-label="แผนภูมิแท่งซ้อนเปรียบเทียบองค์ประกอบยอดขายสาขาเดิมสองไตรมาส"></svg>
+      <div class="key">
+        <span><i class="sw" style="background:var(--blue)"></i>จำนวนครั้งซื้อ</span>
+        <span><i class="sw" style="background:var(--orange)"></i>ยอดต่อบิล</span>
+      </div>
+      <p class="note"><b>จำนวนครั้งซื้อเท่าเดิมเป๊ะทั้งสองปีที่ +1.5%</b> ลูกค้าไม่ได้หนีไปไหน สิ่งที่หายคือมูลค่าต่อบิล ซึ่งมาจากเงินเฟ้อที่หมดแรง บริษัทระบุเงินเฟ้อรวมอยู่ที่ 1 ถึง 2% เท่านั้น บวกกับราคาที่บริษัทตั้งใจลดลงเอง</p>
+    </figure>
+
+    <div class="co warn rv">
+      <p class="h">จุดที่บริษัทเลี่ยงไม่ตอบ</p>
+      <p>นักวิเคราะห์ Barclays ถามตรงว่ายอดต่อบิลโตต่ำกว่าเงินเฟ้อมาสองไตรมาสแล้ว มีการเทรดดาวน์หรือเปลี่ยนส่วนผสมของตะกร้าหรือไม่ ผู้บริหารตอบด้วยเรื่องส่วนแบ่งตลาดและตัวอย่างสินค้า แต่ไม่ได้ตอบคำถามที่ถูกถามโดยตรง จุดนี้ควรจับตาในไตรมาสถัดไป</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ══ 4 : two speeds ══ -->
+<section>
+  <div class="w">
+    <p class="eyebrow">ชั้นที่สาม</p>
+    <h2>ข้างในมีสองธุรกิจที่วิ่งคนละความเร็ว</h2>
+    <p class="lede">ตัวห้างโตช้าลงจริง แต่ธุรกิจที่ทำกำไรต่อดอลลาร์ได้สูงกว่ามากกำลังโตแบบคนละโลก และมันใหญ่พอที่จะเปลี่ยนรูปร่างกำไรของทั้งบริษัทไปแล้ว</p>
+
+    <div class="speed rv">
+      <div class="sp">
+        <p class="cap">ธุรกิจค้าปลีกเดิม</p>
+        <div class="huge d">+5.9%</div>
+        <p class="cx">ยอดขายรวมทั้งบริษัท ตัดผลค่าเงินออกเหลือ 5.1%</p>
+        <div class="minirow"><span>ยอดขายสาขาเดิม สหรัฐ</span><span>+2.6%</span></div>
+        <div class="minirow"><span>ยอดขายเฉพาะหน้าร้าน</span><span>ติดลบ</span></div>
+        <div class="minirow"><span>เงินเฟ้อทั้งตะกร้า</span><span>1 ถึง 2%</span></div>
+      </div>
+      <div class="sp">
+        <p class="cap">ธุรกิจแพลตฟอร์ม</p>
+        <div class="huge b">+17 ถึง 52%</div>
+        <p class="cx">โฆษณา ค่าสมาชิก marketplace และค่าบริการจัดส่ง</p>
+        <div class="minirow"><span>Marketplace สหรัฐ</span><span>+52%</span></div>
+        <div class="minirow"><span>Walmart Connect</span><span>+43%</span></div>
+        <div class="minirow"><span>ค่าสมาชิกทั่วโลก</span><span>+17%</span></div>
+      </div>
+    </div>
+
+    <figure class="fig rv" style="margin-top:26px">
+      <p class="fig-t">อัตราเติบโตเทียบกัน ไตรมาสนี้</p>
+      <p class="fig-s">แท่งสีเทาคือยอดขายรวมทั้งบริษัท ใช้เป็นเส้นเทียบ</p>
+      <svg id="c3" class="chart" role="img" aria-label="แผนภูมิแท่งอัตราเติบโตของธุรกิจมาร์จิ้นสูงเทียบยอดขายรวม"></svg>
+      <p class="note">ธุรกิจโฆษณาทำรายได้ <b>$6.4 พันล้านในปีงบ 2569</b> เติบโต 46% ไตรมาสนี้ยังโต 38% บนฐานที่ใหญ่ขึ้นแล้ว</p>
+    </figure>
+
+    <div class="q rv">
+      <p>“ที่ยอดขายสาขาเดิมในสหรัฐ 2.5% เราโต operating income 10% โดยไม่รวมภาษีศุลกากร นั่นคือ 4 เท่าของการเติบโตรายได้ <strong>เราไม่เคยทำกำไรโตเทียบกับยอดขายสาขาเดิมได้ระดับนี้มาสองทศวรรษแล้ว</strong> ถ้าดูตัวขับเคลื่อนกำไร เกือบครึ่งหนึ่งของการเติบโตมาจากค่าสมาชิก โฆษณา และ marketplace”</p>
+      <cite>John David Rainey, CFO · การประชุมนักวิเคราะห์ 20 ส.ค. 2569 แปลจากต้นฉบับ</cite>
+    </div>
+
+    <p class="narrow" style="color:var(--ink2)">ครึ่งปีแรกนี้ธุรกิจ eCommerce ในสหรัฐทำกำไรส่วนเพิ่มเป็นเลขสองหลักได้เป็นครั้งแรก และ CFO ระบุว่ากำไรส่วนเพิ่มของบริษัทกำลังโตในอัตราสองเท่าของมาร์จิ้นรวม นี่คือเหตุผลทั้งหมดที่ตลาดเคยยอมจ่าย P/E สี่สิบกว่าเท่าให้บริษัทค้าปลีก</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ══ 5 : the price ══ -->
+<section>
+  <div class="w">
+    <h2>สามชั้นข้างบนไม่ได้ทำให้ราคาถูกลง</h2>
+    <p class="lede">ต่อให้ยอมรับทุกคำอธิบายของบริษัท ราคาที่ $103.84 ยังเท่ากับ 36.6 เท่าของกำไรที่บริษัทเองชี้เป้าว่าจะโต 6 ถึง 9%</p>
+
+    <figure class="fig rv">
+      <p class="fig-t">ตลาดจัดให้ Walmart อยู่ตรงไหน</p>
+      <p class="fig-s">P/E ย้อนหลัง กลุ่มค้าปลีกสหรัฐ สิงหาคม 2569</p>
+      <svg id="numline" class="chart" role="img" aria-label="เส้นจำนวนแสดงตำแหน่ง P/E ของ Walmart เทียบ Target Amazon และ Costco"></svg>
+      <p class="note">Walmart ถูกตีมูลค่าใกล้ Amazon และห่างจาก Costco ไม่มาก แต่เป็น <b>2.4 เท่าของ Target</b> ตลาดเลิกมองมันเป็นห้างไปแล้ว คำถามคือพรีเมียมนี้จะอยู่ได้นานแค่ไหน</p>
+      <details class="tv"><summary>ดูเป็นตาราง</summary>
+        <div class="tbl"><table>
+          <thead><tr><th>บริษัท</th><th class="n">P/E ย้อนหลัง</th><th>ข้อมูล ณ วันที่</th></tr></thead>
+          <tbody>
+            <tr><td>Costco</td><td class="n">48.1</td><td>7 สิงหาคม 2569</td></tr>
+            <tr><td>Walmart</td><td class="n">37.6</td><td>20 สิงหาคม 2569</td></tr>
+            <tr><td>Amazon</td><td class="n">36.2</td><td>19 สิงหาคม 2569</td></tr>
+            <tr><td>Target</td><td class="n">15.8</td><td>ปลายสิงหาคม 2569</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+    </figure>
+
+    <figure class="fig rv" style="margin-top:26px">
+      <p class="fig-t">ถ้าถือห้าปี ผลตอบแทนขึ้นกับอะไร</p>
+      <p class="fig-s">สมมติกำไรโต 11.84% ต่อปีตามค่าคาดการณ์ตลาด แล้วเปลี่ยนเฉพาะ P/E ตอนขาย</p>
+      <svg id="c4" class="chart" role="img" aria-label="แผนภูมิแท่งสองทิศแสดงผลตอบแทนต่อปีตามระดับ P/E ตอนขาย"></svg>
+      <p class="note"><span class="pill calc">คำนวณเอง</span> ตารางความไว ไม่ใช่การพยากรณ์ กำไรปลายทาง $4.96 จากฐาน $2.835 ยังไม่รวมปันผลอีกราว 0.95% ต่อปี</p>
+    </figure>
+
+    <div class="co warn rv">
+      <p class="h">แก่นของการตัดสินใจ</p>
+      <p>ที่ราคานี้ <b>multiple เป็นตัวแบกผลตอบแทน ไม่ใช่กำไร</b> ต่อให้กำไรโตได้ 11.8% ต่อปีตามที่ตลาดคาดจริง ถ้า P/E หดจาก 36.6 เหลือ 25 เท่า ผลตอบแทนเหลือราว 4.6% ต่อปีรวมปันผล ซึ่งแพ้พันธบัตร คนที่ซื้อวันนี้กำลังเดิมพันว่าธุรกิจโฆษณาและค่าสมาชิกจะทำให้ตลาดยอมจ่ายพรีเมียมนี้ต่อไปอีกหลายปี</p>
+    </div>
+
+    <p class="narrow" style="color:var(--ink2);margin-top:26px">ราคาเป้าหมายนักวิเคราะห์เฉลี่ยอยู่ที่ $132.79 จาก 42 ราย คำแนะนำรวมยังเป็น Buy ก่อนงบออกค่าเฉลี่ยอยู่ที่ $137.97 แปลว่ามีการปรับลดลงมาบ้างแล้ว รายที่ระบุได้คือ Jefferies และ DA Davidson ที่ $150, Morgan Stanley $140, RBC $137 และ Guggenheim ที่ลดจาก $137 เหลือ $135 <span class="pill calc">คำนวณเอง</span> เป้าเฉลี่ยห่างจากราคาปัจจุบัน 27.9% แต่เป้าเหล่านี้ส่วนใหญ่ตั้งก่อนหรือระหว่างวันที่หุ้นร่วง จึงยังไม่สะท้อนการปรับหลังงบทั้งหมด</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ══ 6 : the balance ══ -->
+<section>
+  <div class="w">
+    <h2>สองธีสิสที่เป็นจริงพร้อมกันได้</h2>
+    <p class="lede">ทั้งสองฝั่งอ่านตัวเลขชุดเดียวกัน แต่ให้น้ำหนักต่างกันว่าอะไรคือสิ่งที่ยั่งยืน</p>
+
+    <div class="bal rv">
+      <div class="bcol up">
+        <h3>เหตุผลที่จะถือ</h3>
+        <p class="cap">ธุรกิจกำลังเปลี่ยนรูปจริง</p>
+        <ol>
+          <li>กำไรแท้จริงโต 9.9% ที่ยอดขายสาขาเดิมเพียง 2.6% ระดับที่ CFO บอกว่าไม่เคยทำได้มาสองทศวรรษ</li>
+          <li>เกือบครึ่งของการเติบโตกำไรมาจากโฆษณา ค่าสมาชิก และ marketplace ที่โต 17 ถึง 52%</li>
+          <li>จำนวนครั้งซื้อไม่ลดลงเลย ลูกค้าไม่ได้หนีไปไหน</li>
+          <li>eCommerce ทำกำไรส่วนเพิ่มเลขสองหลักได้ครั้งแรก และโตเร็วกว่ามาร์จิ้นรวมสองเท่า</li>
+          <li>แรงกดจากกฎราคายา 125 basis points จะครบรอบในเดือนมกราคม 2570</li>
+        </ol>
+      </div>
+      <div class="bcol dn">
+        <h3>เหตุผลที่จะไม่ถือ</h3>
+        <p class="cap">ราคาคิดเผื่อความสมบูรณ์แบบไว้แล้ว</p>
+        <ol>
+          <li>36.6 เท่า สำหรับกำไรที่โต 6 ถึง 9% โดย PEG อยู่ที่ 3.67 และราคาต่อกระแสเงินสดอิสระที่ 61 เท่า</li>
+          <li>ปีหน้าไม่มีเงินคืนภาษีให้ใช้อีก CFO พูดเองว่าการจะทำให้เท่ากับกำไรที่โต 19% ปีนี้ จะเป็นเรื่องท้าทาย</li>
+          <li>ยอดต่อบิลโตต่ำกว่าเงินเฟ้อสองไตรมาสติด และผู้บริหารเลี่ยงตอบคำถามเรื่องส่วนผสมของตะกร้า</li>
+          <li>กระแสเงินสดอิสระครึ่งปีลดลง $1.4 พันล้าน ขณะที่งบลงทุนถูกปรับขึ้นเป็นราว 4% ของยอดขาย</li>
+          <li>ยังมีการฟ้องแบบกลุ่มจากผู้บริโภคที่อ้างว่าห้างผลักภาระภาษีศุลกากรมาให้ จึงควรคืนเงินให้ลูกค้า</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="co warn rv">
+      <p class="h">ความเสี่ยงที่ประเมินยากที่สุด</p>
+      <p>ภาษีศุลกากรถูกตั้งขึ้นใหม่ภายใต้อำนาจทางกฎหมายอื่นหลัง IEEPA ถูกตีตก นักวิเคราะห์ Evercore ถามตรงว่าอัตราใหม่สูงหรือต่ำกว่าเดิม CFO ตอบเพียงว่า <b>“สมมติฐานของเราคืออัตราเท่าที่เห็นอยู่วันนี้”</b> โดยไม่ตอบคำถามที่ถูกถาม เท่ากับเป้าทั้งปีตั้งอยู่บนสมมติฐานที่บริษัทเองก็ควบคุมไม่ได้</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ══ 7 : timeline ══ -->
+<section>
+  <div class="w">
+    <h2>สามจุดที่จะบอกว่าคำอธิบายของบริษัทจริงหรือไม่</h2>
+    <p class="lede">ทุกอย่างในรายงานนี้เป็นสมมติฐาน จนกว่าจะถึงสามวันนี้</p>
+
+    <div class="rv">
+      <div class="track"><i style="left:0"></i><i style="left:33.33%"></i><i style="left:66.66%"></i></div>
+      <div class="tl">
+        <div class="tstop">
+          <p class="when">พฤศจิกายน 2569</p>
+          <p class="what">งบไตรมาส 3</p>
+          <p class="why">ยอดขายสาขาเดิมต้องเร่งขึ้นตามที่บริษัทสัญญาไว้ เพราะ rollback 11,000 รายการควรออกผลแล้ว และไตรมาส 2 บวก 3 รวมกันต้องได้ราว 10% ตามที่ CFO บอก</p>
+        </div>
+        <div class="tstop">
+          <p class="when">มกราคม 2570</p>
+          <p class="what">กฎราคายาครบรอบปี</p>
+          <p class="why">แรงกด 125 basis points ควรหายไปจากยอดขายสาขาเดิม ถ้าตัวเลขไม่เด้งกลับตามที่ควร แปลว่าปัญหาไม่ได้อยู่ที่หมวดยาอย่างที่บริษัทอธิบาย</p>
+        </div>
+        <div class="tstop">
+          <p class="when">กุมภาพันธ์ 2570</p>
+          <p class="what">งบไตรมาส 4 และเป้าปีถัดไป</p>
+          <p class="why">บทพิสูจน์ตัวจริง ปีที่ไม่มีเงินคืนภาษีแล้ว บริษัทกล้าชี้เป้ากำไรโตเท่าไหร่ และแคมเปญ Flipkart ที่เลื่อนมาต้องเพิ่มยอดไตรมาส 4 ในขนาดใกล้เคียงกับที่กดไตรมาส 3</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="narrow" style="margin-top:46px">
+      <h3>บรรทัดสุดท้าย</h3>
+      <p style="color:var(--ink2)">งบไตรมาสนี้ดีกว่าที่ราคาหุ้นสะท้อน ธุรกิจแกนแข็งแรง จำนวนลูกค้าไม่หด และเครื่องยนต์มาร์จิ้นสูงกำลังเปลี่ยนโครงสร้างกำไรจริง ตัวเลขสองบรรทัดที่ทำให้หุ้นร่วงอธิบายได้เกือบทั้งหมดด้วยกฎเกณฑ์เรื่องยา การเลื่อนแคมเปญ และการตัดสินใจของบริษัทเองที่จะเอาเงินก้อนพิเศษไปลดราคา</p>
+      <p style="color:var(--ink2)">แต่ข้อสรุปนั้นไม่ได้แปลว่าราคาถูก 36.6 เท่าของกำไรที่โต 6 ถึง 9% ก็ยังเป็น 36.6 เท่าอยู่ดี และผลตอบแทนของคนที่ซื้อวันนี้ถูกกำหนดโดย multiple ตอนขายมากกว่าโดยผลประกอบการ สองข้อนี้เป็นจริงพร้อมกันได้ การตัดสินใจว่าจะทำอย่างไรกับมันขึ้นอยู่กับกรอบเวลา ความทนต่อการขาดทุนระหว่างทาง และมุมมองต่อ multiple ของแต่ละคน</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ══ SOURCES ══ -->
+<section>
+  <div class="w">
+    <div class="disc" style="margin-bottom:34px">
+      <b>ไม่ใช่คำแนะนำการลงทุน</b> เอกสารนี้เป็นการวิเคราะห์ข้อมูลสาธารณะเพื่อการศึกษา ผู้จัดทำไม่ใช่ที่ปรึกษาการลงทุนที่มีใบอนุญาต และไม่ได้ให้คำแนะนำซื้อ ถือ หรือขายแก่บุคคลใด ตัวเลขที่กำกับด้วย <span class="pill calc">คำนวณเอง</span> คือส่วนที่ผู้จัดทำคำนวณขึ้น ไม่ใช่ตัวเลขที่บริษัทเปิดเผยโดยตรง
+    </div>
+    <h3>แหล่งข้อมูล</h3>
+    <div class="src">
+      <p>ตัวเลขผลประกอบการและคำพูดผู้บริหารทั้งหมดมาจากเอกสารต้นทาง ไม่ใช่ข่าวสรุปต่อ</p>
+      <ol>
+        <li>Walmart Inc. <em>Q2 FY27 Earnings Release</em> 20 สิงหาคม 2569</li>
+        <li>Walmart Inc. <em>Q2 FY27 Earnings Call, Corrected Transcript</em> FactSet CallStreet 20 หน้า</li>
+        <li>Yahoo Finance ราคาปิดและข้อมูลซื้อขาย WMT 20 สิงหาคม 2569</li>
+        <li>StockAnalysis.com สถิติมูลค่าและอัตราส่วนทางการเงิน WMT, COST, TGT</li>
+        <li>MacroTrends อัตราส่วน P/E ของ AMZN</li>
+        <li>Morgan Lewis, NRF, Flexport, BDO บทวิเคราะห์คำตัดสิน IEEPA และกระบวนการคืนภาษี</li>
+        <li>PPC Land และ Marketing Dive ขนาดธุรกิจโฆษณา Walmart ปีงบ 2569</li>
+        <li>รายงานข่าวปฏิกิริยาตลาดและราคาเป้าหมายนักวิเคราะห์ Yahoo Finance, Motley Fool, Schaeffer's, Benzinga</li>
+      </ol>
+      <p style="margin-top:18px;color:var(--muted);font-size:13.5px">ข้อจำกัดที่ทราบ ไม่สามารถดึงชุดข้อมูล P/E ย้อนหลังหลายปีของ WMT ได้เพราะเซิร์ฟเวอร์ปฏิเสธการเข้าถึง จึงไม่มีการอ้างค่าเฉลี่ย multiple ในอดีตที่ใดในเอกสารนี้ การเปรียบเทียบใช้กลุ่มเทียบเคียงแทน</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="w">จัดทำ 21 สิงหาคม 2569 · ข้อมูลราคา ณ ปิดตลาด 20 สิงหาคม 2569 · เอกสารเพื่อการศึกษา</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var NS="http://www.w3.org/2000/svg";
+  function v(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+  function el(t,a,x){var n=document.createElementNS(NS,t);for(var k in a)n.setAttribute(k,a[k]);if(x!==undefined)n.textContent=x;return n;}
+  function cap(x0,x1,y,h,r){
+    var d=(x1>=x0)?1:-1, rr=Math.min(r,Math.abs(x1-x0)), e=x1-d*rr;
+    return "M"+x0+","+y+"L"+e+","+y+"Q"+x1+","+y+" "+x1+","+(y+rr)+
+           "L"+x1+","+(y+h-rr)+"Q"+x1+","+(y+h)+" "+e+","+(y+h)+"L"+x0+","+(y+h)+"Z";
+  }
+  function sign(n){return (n>=0?"+":"−")+Math.abs(n).toFixed(1)+"%";}
+
+  function tipEl(card){var t=card.querySelector(".tip");if(!t){t=document.createElement("div");t.className="tip";card.appendChild(t);}return t;}
+  function tie(card,rect,html){
+    if(!card) return;
+    var tip=tipEl(card);
+    function show(){
+      tip.innerHTML=html;
+      var cb=card.getBoundingClientRect(),rb=rect.getBoundingClientRect();
+      tip.style.left=Math.min(Math.max(rb.left-cb.left+rb.width/2,100),Math.max(cb.width-100,100))+"px";
+      tip.style.top=(rb.top-cb.top+rb.height/2)+"px";
+      tip.style.opacity="1";
+    }
+    function hide(){tip.style.opacity="0";}
+    rect.addEventListener("mouseenter",show);rect.addEventListener("mouseleave",hide);
+    rect.setAttribute("tabindex","0");rect.addEventListener("focus",show);rect.addEventListener("blur",hide);
+  }
+  function geo(host){
+    var narrow=host.clientWidth<560;
+    return narrow?{n:true,W:376,lab:0,padR:54,row:50,bar:16,fs:12.8,lift:17}
+                 :{n:false,W:720,lab:230,padR:58,row:40,bar:18,fs:13.5,lift:0};
+  }
+  function gl(svg,x,y1,y2,zero){svg.appendChild(el("line",{x1:x,y1:y1,x2:x,y2:y2,stroke:zero?v("--axis"):v("--grid"),"stroke-width":1}));}
+  function clear(svg){while(svg.firstChild)svg.removeChild(svg.firstChild);}
+
+  /* ── plain horizontal bars ── */
+  function bars(id,rows,ticks){
+    var svg=document.getElementById(id),card=svg.closest(".fig"),g=geo(svg.parentNode);
+    clear(svg);
+    var x0=g.lab,xM=g.W-g.padR,max=Math.max.apply(null,rows.map(function(r){return r.v;})),sc=(xM-x0)/max;
+    (ticks||[0,max/2,max]).forEach(function(t){gl(svg,x0+t*sc,6,rows.length*g.row+6,t===0);});
+    rows.forEach(function(r,i){
+      var y=6+i*g.row, by=g.n?y+g.lift+4:y+(g.row-g.bar)/2;
+      if(g.n) svg.appendChild(el("text",{x:0,y:y+11,"font-size":g.fs,fill:v("--ink2")},r.k));
+      else svg.appendChild(el("text",{x:x0-14,y:by+g.bar/2+5,"text-anchor":"end","font-size":g.fs,fill:v("--ink2")},r.k));
+      svg.appendChild(el("path",{d:cap(x0,x0+r.v*sc,by,g.bar,4),fill:r.dim?v("--dim"):v("--blue")}));
+      svg.appendChild(el("text",{x:x0+r.v*sc+11,y:by+g.bar/2+5,"font-size":g.fs,"font-weight":600,fill:v("--ink")},r.lab));
+      var h=el("rect",{x:0,y:y,width:g.W,height:g.row,class:"hit"});svg.appendChild(h);
+      tie(card,h,"<b>"+r.k+"</b><br>"+r.tip);
+    });
+    svg.setAttribute("viewBox","0 0 "+g.W+" "+(rows.length*g.row+16));
+  }
+
+  /* ── waterfall bridge ── */
+  function bridge(){
+    var svg=document.getElementById("bridge"),card=svg.closest(".fig"),g=geo(svg.parentNode);
+    clear(svg);
+    var steps=[
+      {k:"ไตรมาส 2 ปีก่อน",v:4.6,base:true,tip:"ยอดขายสาขาเดิมในสหรัฐ ไตรมาส 2 ปีงบ 2569"},
+      {k:"กฎราคายา MFP",v:-1.25,tip:"กฎ maximum fair price มีผล 1 ม.ค. 2569 บริษัทระบุผลกระทบ 125 basis points"},
+      {k:"GLP-1 ลมส่งหายครึ่ง",v:-0.5,tip:"เคยหนุนราว 100 basis points ในปีงบ 2568 และ 2569 ปีนี้เหลือราวครึ่งเดียว"},
+      {k:"ส่วนที่เหลือ",v:-0.25,tip:"ส่วนตกค้างที่งบไม่ได้แจกแจง คำนวณจากผลต่าง"},
+      {k:"ไตรมาส 2 ปีนี้",v:2.6,base:true,tip:"ยอดขายสาขาเดิมในสหรัฐ ไตรมาส 2 ปีงบ 2570"}
+    ];
+    var ROW=g.n?48:46, BAR=g.n?15:17, x0=g.lab, xM=g.W-g.padR, sc=(xM-x0)/5.0, run=0;
+    [0,2.5,5].forEach(function(t){gl(svg,x0+t*sc,4,steps.length*ROW+4,t===0);});
+    steps.forEach(function(s,i){
+      var y=4+i*ROW, by=g.n?y+g.lift+3:y+(ROW-BAR)/2, a,b,fill,txt;
+      if(s.base){ a=0; b=s.v; fill=(i===0?v("--dim"):v("--blue")); run=s.v; txt=s.v.toFixed(1)+"%"; }
+      else { b=run; a=run+s.v; run=a; fill=v("--bad"); txt="−"+Math.abs(s.v).toFixed(2)+" จุด"; }
+      var xa=x0+Math.min(a,b)*sc, xb=x0+Math.max(a,b)*sc;
+      if(g.n) svg.appendChild(el("text",{x:0,y:y+11,"font-size":g.fs,fill:v("--ink2")},s.k));
+      else svg.appendChild(el("text",{x:x0-14,y:by+BAR/2+5,"text-anchor":"end","font-size":g.fs,fill:v("--ink2")},s.k));
+      svg.appendChild(el("rect",{x:xa,y:by,width:Math.max(xb-xa,2.5),height:BAR,rx:3,fill:fill}));
+      if(i<steps.length-1){
+        var xc=x0+run*sc;
+        svg.appendChild(el("line",{x1:xc,y1:by+BAR,x2:xc,y2:y+ROW+(g.n?g.lift+3:(ROW-BAR)/2),
+          stroke:v("--axis"),"stroke-width":1}));
+      }
+      svg.appendChild(el("text",{x:xb+10,y:by+BAR/2+5,"font-size":g.fs,"font-weight":600,
+        fill:(s.base?v("--ink"):v("--bad"))},txt));
+      var h=el("rect",{x:0,y:y,width:g.W,height:ROW,class:"hit"});svg.appendChild(h);
+      tie(card,h,"<b>"+s.k+"</b><br>"+s.tip);
+    });
+    svg.setAttribute("viewBox","0 0 "+g.W+" "+(steps.length*ROW+14));
+  }
+
+  /* ── stacked, 2 series ── */
+  function stack(){
+    var svg=document.getElementById("c2"),card=svg.closest(".fig"),g=geo(svg.parentNode);
+    clear(svg);
+    var gs=[{k:"ไตรมาส 2 ปีก่อน",a:1.5,b:3.1},{k:"ไตรมาส 2 ปีนี้",a:1.5,b:1.1}];
+    var ROW=g.n?74:60,BAR=g.n?22:26,x0=g.lab,xM=g.W-(g.n?66:104),sc=(xM-x0)/4.6;
+    [0,2.3,4.6].forEach(function(t){gl(svg,x0+t*sc,6,gs.length*ROW+6,t===0);});
+    gs.forEach(function(q,i){
+      var y=8+i*ROW, by=g.n?y+g.lift+9:y+(ROW-BAR)/2-4, wa=q.a*sc, wb=q.b*sc;
+      if(g.n) svg.appendChild(el("text",{x:0,y:y+12,"font-size":g.fs,fill:v("--ink2")},q.k));
+      else svg.appendChild(el("text",{x:x0-14,y:by+BAR/2+5,"text-anchor":"end","font-size":g.fs,fill:v("--ink2")},q.k));
+      svg.appendChild(el("rect",{x:x0,y:by,width:Math.max(wa-2,1),height:BAR,fill:v("--blue")}));
+      svg.appendChild(el("path",{d:cap(x0+wa,x0+wa+wb,by,BAR,4),fill:v("--orange")}));
+      if(wa>44)svg.appendChild(el("text",{x:x0+wa/2-1,y:by+BAR/2+5,"text-anchor":"middle","font-size":12.5,"font-weight":600,fill:"#ffffff"},q.a.toFixed(1)));
+      if(wb>44)svg.appendChild(el("text",{x:x0+wa+wb/2,y:by+BAR/2+5,"text-anchor":"middle","font-size":12.5,"font-weight":600,fill:"#ffffff"},q.b.toFixed(1)));
+      svg.appendChild(el("text",{x:x0+wa+wb+12,y:by+BAR/2+5,"font-size":g.fs+1,"font-weight":600,fill:v("--ink")},"= "+(q.a+q.b).toFixed(1)+"%"));
+      var h=el("rect",{x:0,y:y-4,width:g.W,height:ROW,class:"hit"});svg.appendChild(h);
+      tie(card,h,"<b>"+q.k+"</b><br>จำนวนครั้งซื้อ "+q.a.toFixed(1)+"% · ยอดต่อบิล "+q.b.toFixed(1)+"%");
+    });
+    svg.setAttribute("viewBox","0 0 "+g.W+" "+(gs.length*ROW+18));
+  }
+
+  /* ── diverging around zero ── */
+  function diverge(){
+    var svg=document.getElementById("c4"),card=svg.closest(".fig"),g=geo(svg.parentNode);
+    clear(svg);
+    var rows=[
+      {k:"ขายที่ 35 เท่า ไม่หดเลย",v:10.8,tip:"ราคาปลายทาง $173.6 รวมปันผลราว 11.8% ต่อปี"},
+      {k:"ขายที่ 30 เท่า",v:7.5,tip:"ราคาปลายทาง $148.8 รวมปันผลราว 8.5% ต่อปี"},
+      {k:"ขายที่ 25 เท่า",v:3.6,tip:"ราคาปลายทาง $124.0 รวมปันผลราว 4.6% ต่อปี"},
+      {k:"ขายที่ 20 เท่า",v:-0.9,tip:"ราคาปลายทาง $99.2 รวมปันผลราว 0.1% ต่อปี"}
+    ];
+    var x0=g.lab,xM=g.W-g.padR,span=xM-x0,mx=10.8;
+    var zero=x0+span*(g.n?0.17:0.21),sp=(xM-zero)/mx,sn=(zero-x0)/mx;
+    svg.appendChild(el("line",{x1:zero,y1:6,x2:zero,y2:rows.length*g.row+6,stroke:v("--axis"),"stroke-width":1}));
+    svg.appendChild(el("text",{x:zero,y:rows.length*g.row+24,"text-anchor":"middle","font-size":11.5,fill:v("--muted")},"0%"));
+    rows.forEach(function(r,i){
+      var y=6+i*g.row, by=g.n?y+g.lift+4:y+(g.row-g.bar)/2, end=zero+r.v*(r.v>=0?sp:sn);
+      if(g.n) svg.appendChild(el("text",{x:0,y:y+11,"font-size":g.fs,fill:v("--ink2")},r.k));
+      else svg.appendChild(el("text",{x:x0-14,y:by+g.bar/2+5,"text-anchor":"end","font-size":g.fs,fill:v("--ink2")},r.k));
+      svg.appendChild(el("path",{d:cap(zero,end,by,g.bar,4),fill:(r.v>=0?v("--blue"):v("--bad"))}));
+      svg.appendChild(el("text",{x:(r.v>=0?end+11:end-11),y:by+g.bar/2+5,"text-anchor":(r.v>=0?"start":"end"),
+        "font-size":g.fs,"font-weight":600,fill:v("--ink")},sign(r.v)));
+      var h=el("rect",{x:0,y:y,width:g.W,height:g.row,class:"hit"});svg.appendChild(h);
+      tie(card,h,"<b>"+r.k+"</b><br>"+r.tip);
+    });
+    svg.setAttribute("viewBox","0 0 "+g.W+" "+(rows.length*g.row+34));
+  }
+
+  /* ── allocation flow: one source, two uses ── */
+  function flow(){
+    var svg=document.getElementById("flow"),card=svg.closest(".flowwrap");
+    clear(svg);
+    var narrow=svg.parentNode.clientWidth<560;
+    var ink=v("--ink"),ink2=v("--ink2"),muted=v("--muted"),blue=v("--blue"),dim=v("--dim");
+    var total=2.9,s1=0.5,s2=2.4;
+
+    if(narrow){
+      var W=376,bh=36;
+      svg.appendChild(el("rect",{x:0,y:6,width:W,height:bh,rx:5,fill:blue}));
+      svg.appendChild(el("text",{x:12,y:6+bh/2+6,"font-size":15,"font-weight":600,fill:"#ffffff"},"$2.9 พันล้าน"));
+      svg.appendChild(el("text",{x:W-12,y:6+bh/2+5,"text-anchor":"end","font-size":11.5,fill:"#ffffff"},"เงินคืนภาษีที่ได้รับ"));
+      var uses=[
+        {t:"ตกถึงกำไรไตรมาสนี้",n:"$0.5 พันล้าน",p:s1/total,c:blue,d:"ประโยชน์สุทธิ 750 basis points"},
+        {t:"ไหลกลับไปหาลูกค้าเป็นราคาถูกลง",n:"$2.4 พันล้าน",p:s2/total,c:dim,d:"rollback 11,000 รายการ จากปกติราว 5,000"}
+      ];
+      uses.forEach(function(u,i){
+        var y=78+i*118;
+        svg.appendChild(el("text",{x:0,y:y,"font-size":12.5,fill:ink2},u.t));
+        svg.appendChild(el("rect",{x:0,y:y+12,width:Math.max(W*u.p,6),height:24,rx:5,fill:u.c}));
+        svg.appendChild(el("text",{x:0,y:y+68,"font-size":22,"font-weight":600,fill:ink},u.n));
+        svg.appendChild(el("text",{x:0,y:y+88,"font-size":11.5,fill:muted},u.d));
+      });
+      svg.setAttribute("viewBox","0 0 "+W+" 292");
+      return;
+    }
+
+    var W=720,H=236,sx=8,sw=128,sy=40,sh=152,tx=432;
+    svg.appendChild(el("text",{x:sx,y:sy-14,"font-size":12,fill:muted},"ได้รับมาแล้วเกือบทั้งหมด"));
+    svg.appendChild(el("rect",{x:sx,y:sy,width:sw,height:sh,rx:6,fill:blue}));
+    svg.appendChild(el("text",{x:sx+sw/2,y:sy+sh/2-4,"text-anchor":"middle","font-size":25,"font-weight":700,fill:"#ffffff"},"$2.9B"));
+    svg.appendChild(el("text",{x:sx+sw/2,y:sy+sh/2+18,"text-anchor":"middle","font-size":12.5,fill:"#ffffff"},"เงินคืนภาษี"));
+
+    var h1=Math.round(sh*(s1/total)), h2=sh-h1-10, y1=sy, y2=sy+h1+10;
+    svg.appendChild(el("path",{d:"M"+(sx+sw)+","+sy+" C"+(sx+sw+160)+","+sy+" "+(tx-160)+","+y1+" "+tx+","+y1+
+      " L"+tx+","+(y1+h1)+" C"+(tx-160)+","+(y1+h1)+" "+(sx+sw+160)+","+(sy+h1)+" "+(sx+sw)+","+(sy+h1)+" Z",fill:blue,opacity:.3}));
+    svg.appendChild(el("path",{d:"M"+(sx+sw)+","+(sy+h1)+" C"+(sx+sw+160)+","+(sy+h1)+" "+(tx-160)+","+y2+" "+tx+","+y2+
+      " L"+tx+","+(y2+h2)+" C"+(tx-160)+","+(y2+h2)+" "+(sx+sw+160)+","+(sy+sh)+" "+(sx+sw)+","+(sy+sh)+" Z",fill:dim,opacity:.45}));
+
+    svg.appendChild(el("rect",{x:tx,y:y1,width:14,height:h1,rx:4,fill:blue}));
+    svg.appendChild(el("text",{x:tx+28,y:y1+15,"font-size":22,"font-weight":600,fill:ink},"$0.5B"));
+    svg.appendChild(el("text",{x:tx+28,y:y1+33,"font-size":13,fill:ink2},"ตกถึงกำไรไตรมาสนี้"));
+
+    svg.appendChild(el("rect",{x:tx,y:y2,width:14,height:h2,rx:4,fill:dim}));
+    svg.appendChild(el("text",{x:tx+28,y:y2+28,"font-size":22,"font-weight":600,fill:ink},"$2.4B"));
+    svg.appendChild(el("text",{x:tx+28,y:y2+46,"font-size":13,fill:ink2},"ไหลกลับไปหาลูกค้าเป็นราคาที่ถูกลง"));
+    svg.appendChild(el("text",{x:tx+28,y:y2+64,"font-size":12,fill:muted},"rollback 11,000 รายการ จากปกติราว 5,000"));
+    svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  }
+
+  /* ── number line with marker ── */
+  function numline(){
+    var svg=document.getElementById("numline"),card=svg.closest(".fig");
+    clear(svg);
+    var narrow=svg.parentNode.clientWidth<560;
+    var W=narrow?376:720,x0=narrow?26:44,x1=W-(narrow?26:44),y=narrow?92:84;
+    var lo=10,hi=55,sc=(x1-x0)/(hi-lo);
+    var ink=v("--ink"),ink2=v("--ink2"),muted=v("--muted"),blue=v("--blue"),axis=v("--axis"),dim=v("--dim");
+    svg.appendChild(el("line",{x1:x0,y1:y,x2:x1,y2:y,stroke:axis,"stroke-width":1}));
+    [10,20,30,40,50].forEach(function(t){
+      var x=x0+(t-lo)*sc;
+      svg.appendChild(el("line",{x1:x,y1:y,x2:x,y2:y+6,stroke:axis,"stroke-width":1}));
+      svg.appendChild(el("text",{x:x,y:y+22,"text-anchor":"middle","font-size":11.5,fill:muted},t+"×"));
+    });
+    var pts=[
+      {k:"Target",v:15.8,me:false,lift:34,d:"ตลาดยังมองเป็นห้าง"},
+      {k:"Amazon",v:36.2,me:false,lift:66,d:""},
+      {k:"Walmart",v:37.6,me:true,lift:30,d:""},
+      {k:"Costco",v:48.1,me:false,lift:34,d:"พรีเมียมสูงสุดของกลุ่ม"}
+    ];
+    pts.forEach(function(p){
+      var x=x0+(p.v-lo)*sc, up=p.lift;
+      svg.appendChild(el("line",{x1:x,y1:y-5,x2:x,y2:y-up+10,stroke:p.me?blue:axis,"stroke-width":p.me?2:1}));
+      svg.appendChild(el("circle",{cx:x,cy:y,r:p.me?6:4,fill:p.me?blue:dim,stroke:v("--surface"),"stroke-width":2}));
+      svg.appendChild(el("text",{x:x,y:y-up-8,"text-anchor":"middle","font-size":p.me?16:12.5,
+        "font-weight":p.me?685:600,fill:p.me?blue:ink2},p.v.toFixed(1)+"×"));
+      svg.appendChild(el("text",{x:x,y:y-up+8,"text-anchor":"middle","font-size":p.me?13:11.5,
+        "font-weight":p.me?655:500,fill:p.me?ink:muted},p.k));
+      var h=el("rect",{x:x-26,y:y-up-24,width:52,height:up+36,class:"hit"});svg.appendChild(h);
+      tie(card,h,"<b>"+p.k+"</b><br>P/E "+p.v.toFixed(1)+" เท่า"+(p.d?"<br>"+p.d:""));
+    });
+    svg.setAttribute("viewBox","0 0 "+W+" "+(narrow?126:118));
+  }
+
+  function draw(){
+    bars("c1",[
+      {k:"ไตรมาส 2 ที่รายงาน",v:17.4,lab:"+17.4%",tip:"รวมประโยชน์จากเงินคืนภาษีศุลกากร"},
+      {k:"ไตรมาส 2 หักเงินคืนภาษีออก",v:9.9,lab:"+9.9%",tip:"หัก 750 basis points ตามที่ CFO ระบุ อยู่ที่ปลายบนของช่วง 7 ถึง 10%"},
+      {k:"ไตรมาส 2 กับ 3 เฉลี่ย",v:10.0,lab:"+10.0%",tip:"ตัวเลขที่ CFO บอกให้ใช้ประเมินธุรกิจจริง"},
+      {k:"เป้าไตรมาส 3",v:3.0,lab:"+3.0%",tip:"ช่วง 2 ถึง 4% ต่ำเพราะเอาเงินคืนภาษีไปลดราคา",dim:true}
+    ],[0,5,10,15]);
+    bridge();
+    stack();
+    bars("c3",[
+      {k:"Marketplace สหรัฐ",v:52,lab:"+52%",tip:"ราวครึ่งหนึ่งวิ่งผ่านบริการจัดส่งของ Walmart เอง"},
+      {k:"Walmart Connect",v:43,lab:"+43%",tip:"ธุรกิจโฆษณาในสหรัฐ ไม่รวม VIZIO"},
+      {k:"โฆษณาทั่วโลก",v:38,lab:"+38%",tip:"ปีงบ 2569 ทำรายได้ $6.4 พันล้าน โต 46%"},
+      {k:"eCommerce ทั่วโลก",v:23,lab:"+23%",tip:"สหรัฐ +24% Sam's Club +26% ต่างประเทศ +19%"},
+      {k:"ค่าสมาชิกทั่วโลก",v:17,lab:"+17%",tip:"สมาชิกใช้จ่ายมากกว่าคนที่ไม่ใช่สมาชิกราว 4 เท่า"},
+      {k:"ยอดขายรวมทั้งบริษัท",v:5.9,lab:"+5.9%",tip:"ตัดผลค่าเงินออกเหลือ 5.1%",dim:true}
+    ],[0,20,40,60]);
+    numline();
+    diverge();
+    flow();
+  }
+  draw();
+
+  /* reveal via IntersectionObserver, never a scroll listener */
+  document.documentElement.classList.add("js");
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var items=[].slice.call(document.querySelectorAll(".rv"));
+  function revealAll(){items.forEach(function(n){n.classList.add("in");});}
+  if(reduce||!("IntersectionObserver" in window)){
+    revealAll();
+  }else{
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});
+    },{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+    items.forEach(function(n){io.observe(n);});
+    /* failsafe: nothing on this page may stay invisible, whatever the environment */
+    setTimeout(revealAll,2600);
+    window.addEventListener("beforeprint",revealAll);
+  }
+
+  var t=null,last=null;
+  window.addEventListener("resize",function(){
+    var n=document.getElementById("c1").parentNode.clientWidth<560;
+    if(n===last)return; last=n; clearTimeout(t); t=setTimeout(draw,130);
+  });
+  if(window.matchMedia){
+    var mq=window.matchMedia("(prefers-color-scheme: dark)");
+    if(mq.addEventListener)mq.addEventListener("change",draw);
+  }
+  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+})();
+</script>
+</body>
+</html>

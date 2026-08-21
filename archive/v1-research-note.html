@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walmart (WMT) — วิเคราะห์เชิงลึกหลังงบ Q2 FY27</title>
+<style>
+:root{
+  color-scheme: light;
+  --page:        #f9f9f7;
+  --surface:     #fcfcfb;
+  --surface-2:   #f2f1ec;
+  --ink:         #0b0b0b;
+  --ink-2:       #52514e;
+  --muted:       #898781;
+  --grid:        #e1e0d9;
+  --axis:        #c3c2b7;
+  --border:      rgba(11,11,11,0.10);
+  --series-1:    #2a78d6;
+  --series-2:    #eb6834;
+  --deemph:      #c3c2b7;
+  --good:        #0ca30c;
+  --warning:     #fab219;
+  --serious:     #ec835a;
+  --critical:    #d03b3b;
+  --pos:         #2a78d6;
+  --neg:         #e34948;
+  --accent-wash: rgba(42,120,214,0.08);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --page:      #0d0d0d;
+    --surface:   #1a1a19;
+    --surface-2: #232322;
+    --ink:       #ffffff;
+    --ink-2:     #c3c2b7;
+    --muted:     #898781;
+    --grid:      #2c2c2a;
+    --axis:      #383835;
+    --border:    rgba(255,255,255,0.10);
+    --series-1:  #3987e5;
+    --series-2:  #d95926;
+    --deemph:    #52514e;
+    --good:      #0ca30c;
+    --warning:   #fab219;
+    --serious:   #ec835a;
+    --critical:  #d03b3b;
+    --pos:       #3987e5;
+    --neg:       #e66767;
+    --accent-wash: rgba(57,135,229,0.12);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --page:      #0d0d0d;
+  --surface:   #1a1a19;
+  --surface-2: #232322;
+  --ink:       #ffffff;
+  --ink-2:     #c3c2b7;
+  --muted:     #898781;
+  --grid:      #2c2c2a;
+  --axis:      #383835;
+  --border:    rgba(255,255,255,0.10);
+  --series-1:  #3987e5;
+  --series-2:  #d95926;
+  --deemph:    #52514e;
+  --pos:       #3987e5;
+  --neg:       #e66767;
+  --accent-wash: rgba(57,135,229,0.12);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--page);
+  color:var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", "Leelawadee UI", "Noto Sans Thai", "Sarabun", sans-serif;
+  font-size:16px;
+  line-height:1.72;
+  overflow-x:hidden;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px 96px}
+
+/* ---------- masthead ---------- */
+header.mast{padding:56px 0 30px;border-bottom:1px solid var(--border)}
+.eyebrow{
+  font-size:12px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin:0 0 14px
+}
+h1{
+  font-size:clamp(28px,5vw,42px);line-height:1.18;margin:0 0 12px;
+  font-weight:680;letter-spacing:-.02em
+}
+.dek{font-size:clamp(16px,2.2vw,18.5px);color:var(--ink-2);margin:0 0 28px;max-width:62ch}
+.pricebar{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 20px;margin-bottom:8px}
+.px{font-size:clamp(34px,6vw,48px);font-weight:670;letter-spacing:-.025em;line-height:1}
+.px-delta{font-size:19px;font-weight:620;color:var(--neg)}
+.px-meta{font-size:13.5px;color:var(--muted)}
+
+/* ---------- disclaimer ---------- */
+.disclaimer{
+  margin:26px 0 0;padding:15px 18px;
+  background:var(--surface-2);border:1px solid var(--border);border-radius:10px;
+  font-size:14px;color:var(--ink-2);line-height:1.62
+}
+.disclaimer strong{color:var(--ink)}
+
+/* ---------- sections ---------- */
+section{padding:44px 0 4px;border-bottom:1px solid var(--border)}
+section:last-of-type{border-bottom:none}
+h2{
+  font-size:clamp(21px,3.2vw,27px);line-height:1.28;margin:0 0 6px;
+  font-weight:660;letter-spacing:-.015em
+}
+h2 .num{color:var(--muted);font-weight:600;margin-right:11px;font-variant-numeric:tabular-nums}
+.sub{color:var(--muted);font-size:14px;margin:0 0 24px}
+h3{font-size:17.5px;font-weight:640;margin:32px 0 10px;letter-spacing:-.01em}
+p{margin:0 0 16px;max-width:70ch}
+strong{font-weight:640}
+a{color:var(--series-1)}
+
+/* ---------- KPI tiles ---------- */
+.kpis{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;margin:30px 0 8px
+}
+@media (max-width:620px){.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:380px){.kpis{grid-template-columns:1fr}}
+.kpi{background:var(--surface);padding:17px 18px 15px}
+.kpi .k{font-size:12px;color:var(--muted);letter-spacing:.02em;margin-bottom:7px;line-height:1.4}
+.kpi .v{font-size:25px;font-weight:660;letter-spacing:-.02em;line-height:1.1}
+.kpi .n{font-size:12.5px;color:var(--ink-2);margin-top:5px;line-height:1.45}
+.up{color:var(--good)} .down{color:var(--critical)}
+
+/* ---------- callouts ---------- */
+.call{
+  border-left:3px solid var(--series-1);
+  background:var(--accent-wash);
+  padding:16px 20px;border-radius:0 10px 10px 0;margin:24px 0;
+}
+.call p{margin:0;max-width:none}
+.call .lab{
+  display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--series-1);font-weight:670;margin-bottom:7px
+}
+.call.warn{border-left-color:var(--critical);background:rgba(208,59,59,.07)}
+.call.warn .lab{color:var(--critical)}
+
+blockquote{
+  margin:22px 0;padding:2px 0 2px 20px;border-left:2px solid var(--axis);
+  color:var(--ink-2);font-size:15.5px;line-height:1.68
+}
+blockquote cite{display:block;margin-top:9px;font-size:13px;color:var(--muted);font-style:normal}
+
+/* ---------- charts ---------- */
+figure{margin:28px 0 24px}
+.chart-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:20px 20px 14px;position:relative
+}
+.chart-title{font-size:15.5px;font-weight:640;margin:0 0 3px;letter-spacing:-.005em}
+.chart-sub{font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.5}
+.chart-svg{width:100%;height:auto;display:block;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:7px 20px;margin:14px 0 2px;font-size:13px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.swatch{width:11px;height:11px;border-radius:3px;flex:none}
+figcaption{font-size:13px;color:var(--muted);margin-top:11px;line-height:1.55}
+
+.tip{
+  position:absolute;pointer-events:none;opacity:0;transition:opacity .1s;
+  background:var(--ink);color:var(--page);padding:7px 11px;border-radius:7px;
+  font-size:12.5px;line-height:1.5;white-space:nowrap;z-index:9;
+  transform:translate(-50%,-118%);font-variant-numeric:tabular-nums
+}
+.hit{fill:transparent;cursor:default;outline:none}
+.hit:focus-visible{fill:var(--accent-wash)}
+
+details.tv{margin-top:12px}
+details.tv summary{
+  cursor:pointer;font-size:12.5px;color:var(--muted);
+  padding:5px 0;list-style:none;user-select:none
+}
+details.tv summary::-webkit-details-marker{display:none}
+details.tv summary::before{content:"▸ ";color:var(--axis)}
+details.tv[open] summary::before{content:"▾ "}
+
+/* ---------- tables ---------- */
+.tscroll{overflow-x:auto;margin:22px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+thead th{
+  font-size:12px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);font-weight:640;border-bottom:1px solid var(--axis);white-space:nowrap
+}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--surface-2)}
+table.compact{font-size:13.5px;min-width:400px}
+table.compact th,table.compact td{padding:8px 11px}
+
+/* ---------- bull / bear ---------- */
+.bb{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0}
+@media (max-width:700px){.bb{grid-template-columns:1fr}}
+.bb-col{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:19px 21px}
+.bb-col h3{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:9px}
+.bb-col .cnt{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.bb-col ul{margin:0;padding-left:19px}
+.bb-col li{margin-bottom:11px;font-size:14.5px;line-height:1.62}
+.bb-col li:last-child{margin-bottom:0}
+.bb-col li b{font-weight:640}
+
+/* ---------- flags ---------- */
+.flag{
+  display:inline-block;font-size:11px;font-weight:660;letter-spacing:.05em;
+  padding:2px 7px;border-radius:5px;vertical-align:middle;
+  border:1px solid var(--border);color:var(--ink-2);background:var(--surface-2);
+  margin-right:7px;white-space:nowrap
+}
+.flag.est{color:var(--serious);border-color:var(--serious)}
+.flag.co{color:var(--series-1);border-color:var(--series-1)}
+
+ul.plain{padding-left:20px;margin:0 0 18px}
+ul.plain li{margin-bottom:9px;line-height:1.65}
+
+/* ---------- sources ---------- */
+.src{font-size:13.5px;color:var(--ink-2);line-height:1.85}
+.src ol{padding-left:21px;margin:12px 0 0}
+.src li{margin-bottom:7px}
+footer{padding:36px 0 0;color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:44px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <p class="eyebrow">Equity research note · ข้อมูล ณ ปิดตลาด 20 ส.ค. 2569</p>
+  <h1>Walmart หลังร่วง 9%<br>งบดี แต่ตลาดไม่ซื้อ</h1>
+  <p class="dek">แยกชิ้นส่วนไตรมาส Q2 FY27 ของ WMT ทีละชั้น — อะไรคือกำไรจริง อะไรคือเงินคืนภาษีที่ได้มาครั้งเดียว และราคา 36.6 เท่ากำไรล่วงหน้ากำลังคิดเผื่ออะไรไว้บ้าง</p>
+
+  <div class="pricebar">
+    <span class="px">$103.84</span>
+    <span class="px-delta">−$10.46 &nbsp;−9.15%</span>
+  </div>
+  <p class="px-meta">ปิดตลาด 20 ส.ค. 2569 · ก่อนหน้า $114.30 · หลังตลาด $103.99 (+0.14%) · ช่วง 52 สัปดาห์ $95.42–$135.16</p>
+
+  <div class="disclaimer">
+    <strong>ไม่ใช่คำแนะนำการลงทุน.</strong> เอกสารนี้เป็นการวิเคราะห์ข้อมูลสาธารณะเพื่อการศึกษา ผู้จัดทำไม่ใช่ที่ปรึกษาการลงทุนที่มีใบอนุญาต และไม่ได้ให้คำแนะนำซื้อ ถือ หรือขายแก่บุคคลใด · ตัวเลขทุกตัวมีแหล่งอ้างอิงท้ายเอกสาร · ส่วนที่เป็นการคำนวณเองกำกับด้วย <span class="flag est">คำนวณเอง</span> และส่วนที่เป็นคำพูดบริษัทกำกับด้วย <span class="flag co">บริษัท</span>
+  </div>
+</header>
+
+<!-- ═══════════════ 1 ═══════════════ -->
+<section id="s1">
+  <h2><span class="num">01</span>ภาพรวม: beat ทุกบรรทัด แล้วร่วงหนักที่สุดในรอบหลายปี</h2>
+  <p class="sub">Q2 FY27 · ไตรมาสสิ้นสุด 31 ก.ค. 2569 · ประกาศ 20 ส.ค. 2569</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">รายได้</div><div class="v">$187.9B</div><div class="n"><span class="up">+5.9%</span> · +5.1% cc</div></div>
+    <div class="kpi"><div class="k">Adjusted EPS</div><div class="v">$0.81</div><div class="n"><span class="up">+19%</span> · คาด $0.74</div></div>
+    <div class="kpi"><div class="k">Operating income</div><div class="v">+17.4%</div><div class="n">adj cc · รวมเงินคืนภาษี</div></div>
+    <div class="kpi"><div class="k">eCommerce</div><div class="v">+23%</div><div class="n">ทั่วโลก</div></div>
+    <div class="kpi"><div class="k">Comp สหรัฐ</div><div class="v">+2.6%</div><div class="n"><span class="down">คาด ~3.8%</span></div></div>
+    <div class="kpi"><div class="k">Guidance Q3 EPS</div><div class="v">$0.62–0.64</div><div class="n"><span class="down">คาด $0.68</span></div></div>
+  </div>
+
+  <p>Walmart ทำได้เกินคาดแทบทุกบรรทัดของไตรมาส แล้ว<strong>ยังปรับเป้าทั้งปีขึ้น</strong>ทั้งยอดขายและกำไร — ยอดขาย FY27 จาก +3.5–4.5% เป็น <strong>+4.0–5.0%</strong>, adjusted operating income จาก +6.0–8.0% เป็น <strong>+7.0–8.5%</strong>, adjusted EPS จาก $2.75–2.85 เป็น <strong>$2.80–2.87</strong></p>
+
+  <p>แล้วหุ้นร่วง 9.15% ทุบดัชนีหลักทั้งสามตัว มูลค่าตลาดหายไปราว <span class="flag est">คำนวณเอง</span> <strong>$83 พันล้าน</strong> ในวันเดียว</p>
+
+  <div class="call warn">
+    <span class="lab">สองบรรทัดที่ทำให้ร่วง</span>
+    <p><strong>1.</strong> Comp sales สหรัฐ +2.6% — ต่ำกว่าที่ตลาดคาดราว 3.8% และชะลอจาก 4.1% ในไตรมาสก่อน &nbsp;·&nbsp; <strong>2.</strong> Guidance adjusted EPS ไตรมาส 3 ที่ $0.62–0.64 ต่ำกว่าที่ตลาดคาด $0.68</p>
+  </div>
+
+  <p>คำถามของรายงานนี้คือ ตัวเลขสองบรรทัดนั้นสะท้อนธุรกิจที่แผ่วลงจริง หรือสะท้อนตัวเลขที่ถูกรบกวนจากเหตุการณ์ครั้งเดียว — และไม่ว่าคำตอบเป็นอย่างไหน ราคาปัจจุบันคิดเผื่ออะไรไว้แล้วบ้าง</p>
+</section>
+
+<!-- ═══════════════ 2 ═══════════════ -->
+<section id="s2">
+  <h2><span class="num">02</span>คุณภาพของกำไร: เงินคืนภาษี $2.9 พันล้าน</h2>
+  <p class="sub">แยกกำไรที่รายงาน ออกจากกำไรที่เกิดจากธุรกิจจริง</p>
+
+  <p>วันที่ 20 ก.พ. 2569 ศาลสูงสหรัฐตัดสิน 6-3 ว่าภาษีศุลกากรที่เก็บภายใต้กฎหมาย IEEPA <strong>ไม่ชอบด้วยกฎหมาย</strong> · ต่อมา 4 มี.ค. ศาลการค้าระหว่างประเทศสั่งให้ศุลกากรสหรัฐเริ่มจ่ายเงินคืนทันที โดยผู้ได้รับคือ importer of record ผู้ชำระภาษีโดยตรง</p>
+
+  <p>Walmart ระบุว่ามีสิทธิ์ได้รับเงินคืนราว <strong>$2.9 พันล้าน</strong> คิดเป็นประมาณ 0.5% ของยอดขายสหรัฐทั้งปี และ ณ สิ้นไตรมาสได้รับมาแล้ว<strong>เกือบทั้งหมด</strong> <span class="flag co">บริษัท</span></p>
+
+  <p>CFO ระบุตัวเลขไว้ชัดว่าเงินก้อนนี้ให้ประโยชน์สุทธิต่อการเติบโตของ operating income ราว <strong>750 basis points</strong> ในไตรมาส · หักออกแล้วการเติบโตที่แท้จริงอยู่ที่ราว 9.9%</p>
+
+  <figure>
+    <div class="chart-card" id="c1">
+      <p class="chart-title">Operating income เติบโตเท่าไหร่กันแน่</p>
+      <p class="chart-sub">อัตราเติบโต YoY · constant currency, adjusted · หน่วย %</p>
+      <svg class="chart-svg" viewBox="0 0 720 232" role="img" aria-label="แผนภูมิแท่งเปรียบเทียบอัตราเติบโต operating income สี่แบบ"></svg>
+      <figcaption>ตัวเลขที่บริษัทบอกให้ดูคือ <strong>Q2+Q3 เฉลี่ย ~10%</strong> ไม่ใช่ 17.4% ของ Q2 หรือ 3.0% ของ Q3 แยกกัน — เพราะเงินคืนภาษีเข้ามาใน Q2 แล้วถูกเอาไปลดราคาสินค้าใน Q3</figcaption>
+      <details class="tv"><summary>ดูเป็นตาราง</summary>
+        <div class="tscroll"><table class="compact">
+          <thead><tr><th>รายการ</th><th class="n">%</th><th>ที่มา</th></tr></thead>
+          <tbody>
+            <tr><td>Q2 รายงาน (adj, cc)</td><td class="n">17.4</td><td>งบ</td></tr>
+            <tr><td>Q2 แท้จริง (หักเงินคืนภาษี 750bps)</td><td class="n">9.9</td><td>คำนวณจากคำพูด CFO</td></tr>
+            <tr><td>Q2+Q3 เฉลี่ยต่อไตรมาส</td><td class="n">10.0</td><td>CFO ระบุเอง</td></tr>
+            <tr><td>Q3 guidance (กลางช่วง 2–4%)</td><td class="n">3.0</td><td>งบ</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+    </div>
+  </figure>
+
+  <blockquote>
+    “…ที่ comp สหรัฐ 2.5% เราโต operating income 10% โดยไม่รวมภาษีศุลกากร นั่นคือ 4 เท่าของการเติบโตรายได้ <strong>เราไม่เคยทำกำไรโตเทียบกับ comp สหรัฐได้ระดับนี้มาสองทศวรรษแล้ว</strong>”
+    <cite>John David Rainey, CFO — Q2 FY27 earnings call, 20 ส.ค. 2569 (แปลจากต้นฉบับ)</cite>
+  </blockquote>
+
+  <h3>เงินคืน $2.9 พันล้าน ไปไหนหมด</h3>
+  <p>ไม่ได้เข้ากระเป๋าผู้ถือหุ้น · Walmart เลือกเอาไปลดราคาสินค้า จำนวน <strong>rollback เพิ่มเป็น 11,000 รายการ</strong> จาก 7,200 รายการตอนสิ้นไตรมาส 1 และจากระดับปกติราว 5,000 รายการ</p>
+  <p><span class="flag est">คำนวณเอง</span> ประโยชน์สุทธิ 750bps บนฐาน operating income ไตรมาส 2 ปีก่อนราว $7.3 พันล้าน เท่ากับราว <strong>$0.5 พันล้าน</strong> ที่ตกถึงกำไรจริง ๆ ในไตรมาสนี้ — ส่วนที่เหลืออีกราว $2.4 พันล้านกำลังไหลกลับไปหาลูกค้าในรูปราคาที่ถูกลง และนั่นคือเหตุผลทั้งหมดที่ guidance ไตรมาส 3 ดูอ่อน</p>
+
+  <div class="call">
+    <span class="lab">จุดที่ต้องเข้าใจให้ตรง</span>
+    <p>Guidance Q3 ที่ต่ำกว่าคาด <strong>ไม่ใช่</strong>สัญญาณว่ากำไรหด แต่เป็นผลจากการตัดสินใจของบริษัทเองที่จะเอาเงินก้อนพิเศษไปทุ่มลดราคาแย่งส่วนแบ่งตลาด · แต่ก็ต้องแลกกับความจริงว่า <strong>ปีหน้าไม่มีเงินก้อนนี้ให้ใช้อีก</strong> และ CFO พูดเองว่า “การจะทำให้เท่ากับ EPS ที่โต 19% ปีนี้ จะเป็นเรื่องท้าทายในปีหน้า”</p>
+  </div>
+
+  <h3>รายการปรับปรุงอื่นในไตรมาส</h3>
+  <p>Adjusted EPS $0.81 ตัดสองรายการออก — ขาดทุนสุทธิ $0.12 จากเงินลงทุนในตราสารทุนและอื่น ๆ และประโยชน์สุทธิ $0.11 จากรายการภาษีรายการหนึ่ง · GAAP EPS อยู่ที่ $0.80 ห่างกันเพียงเซนต์เดียว ซึ่งบอกว่าคุณภาพการปรับปรุงในไตรมาสนี้ไม่ได้มีปัญหา</p>
+</section>
+
+<!-- ═══════════════ 3 ═══════════════ -->
+<section id="s3">
+  <h2><span class="num">03</span>Comp 2.6% ประกอบด้วยอะไร</h2>
+  <p class="sub">แยก volume ออกจาก rate — และหาตัวการที่ทำให้ตัวเลขแผ่ว</p>
+
+  <figure>
+    <div class="chart-card" id="c2">
+      <p class="chart-title">Comp sales สหรัฐ แยกเป็นจำนวนครั้งซื้อ กับ ยอดต่อบิล</p>
+      <p class="chart-sub">ไม่รวมน้ำมัน · หน่วย % · จำนวนครั้งซื้อ (transactions) เท่าเดิมทุกประการ</p>
+      <svg class="chart-svg" viewBox="0 0 720 178" role="img" aria-label="แผนภูมิแท่งซ้อนเปรียบเทียบองค์ประกอบ comp sales สองไตรมาส"></svg>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--series-1)"></i>จำนวนครั้งซื้อ (transactions)</span>
+        <span><i class="swatch" style="background:var(--series-2)"></i>ยอดต่อบิล (average ticket)</span>
+      </div>
+      <figcaption>การชะลอตัวทั้งหมด 2.0 จุด มาจากฝั่ง <strong>ยอดต่อบิล</strong> ล้วน ๆ (3.1% → 1.1%) ส่วนจำนวนคนที่เดินเข้ามาซื้อ <strong>ไม่ลดลงเลย</strong> อยู่ที่ +1.5% ทั้งสองปี</figcaption>
+      <details class="tv"><summary>ดูเป็นตาราง</summary>
+        <div class="tscroll"><table class="compact">
+          <thead><tr><th>ไตรมาส</th><th class="n">Transactions</th><th class="n">Ticket</th><th class="n">Comp รวม</th></tr></thead>
+          <tbody>
+            <tr><td>Q2 FY26</td><td class="n">+1.5%</td><td class="n">+3.1%</td><td class="n">+4.6%</td></tr>
+            <tr><td>Q2 FY27</td><td class="n">+1.5%</td><td class="n">+1.1%</td><td class="n">+2.6%</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+    </div>
+  </figure>
+
+  <p>นี่คือข้อมูลชิ้นที่สำคัญที่สุดในรายงานนี้ · ถ้าลูกค้าเลิกมา Walmart จำนวนครั้งซื้อจะลด — แต่มันไม่ลด · สิ่งที่ลดคือมูลค่าต่อบิล ซึ่งเป็นผลรวมของสองอย่าง: เงินเฟ้อที่หายไป (บริษัทระบุเงินเฟ้อรวมอยู่ที่ 1–2%) และการที่ Walmart ตั้งใจลดราคาลงเอง</p>
+
+  <h3>ตัวการหลัก: ยาและสุขภาพ</h3>
+  <p>กฎ maximum fair price ที่มีผล 1 ม.ค. 2569 ทำให้ราคายาบางรายการถูกบังคับให้ลด บวกกับการย้ายจากยาต้นแบบไปยาสามัญ กด comp สหรัฐลง <strong>125 basis points</strong> ในไตรมาสนี้ · บริษัทปรับประมาณการผลกระทบทั้งปี FY27 ขึ้นจาก 100bps เป็น 125bps ตามไปด้วย</p>
+  <p>ซ้ำเติมด้วยยากลุ่ม GLP-1 ที่เคยเป็นลมส่ง <strong>~100bps ในทั้ง FY25 และ FY26</strong> เหลือราวครึ่งเดียวใน FY27 เพราะจำนวนใบสั่งยาที่โตถูกหักล้างด้วยราคาและ mix</p>
+
+  <div class="call">
+    <span class="lab">ตัวเลขที่บริษัทอยากให้ดู</span>
+    <p>เมื่อตัดหมวดสุขภาพและยาออก comp สหรัฐ<strong>นิ่งอยู่ในกรอบ 3–4% มาตลอดสองปีครึ่ง</strong> และบริษัทคาดว่าครึ่งปีหลังจะอยู่ในกรอบเดิม · รวมแล้วหมวดสุขภาพและยาสร้างการแกว่งสุทธิเกือบ <strong>200bps</strong> ระหว่างค่าเฉลี่ยสองปีที่ผ่านมากับปีนี้ — ทั้งหมดกระทบเฉพาะบรรทัดยอดขาย ไม่กระทบกำไรของหมวดนี้</p>
+  </div>
+
+  <h3>สิ่งที่บริษัทไม่ได้ตอบตรง ๆ</h3>
+  <p>นักวิเคราะห์ Barclays ถามตรงว่ายอดต่อบิลตอนนี้<strong>โตต่ำกว่าเงินเฟ้อ</strong>มาสองไตรมาสแล้ว มีการเทรดดาวน์หรือเปลี่ยน mix ตะกร้าไหม · ผู้บริหารตอบด้วยเรื่องส่วนแบ่งตลาดและตัวอย่างสินค้า ไม่ได้ตอบคำถามเรื่อง mix โดยตรง — จุดนี้ควรจับตาในไตรมาสถัดไป</p>
+
+  <h3>ยอดขายหน้าร้านติดลบ</h3>
+  <p>comp เฉพาะหน้าร้าน <strong>ติดลบระดับ low single-digit</strong> ต่อเนื่องมาตั้งแต่ปลายไตรมาส 4 ปีก่อน · บริษัทอธิบายว่าเพราะยอดขายยาส่วนใหญ่เกิดที่หน้าร้าน และเพราะนิยามการนับ — จ่ายเงินผ่านมือถือแล้วไปรับที่ร้านถูกนับเป็น eCommerce ทั้งที่ร้านเป็นคนทำงาน · ปัจจุบันร้านเป็นจุดจัดส่งสุดท้ายให้ <strong>80% ของออเดอร์ออนไลน์ และ 100% ของ fast delivery</strong></p>
+</section>
+
+<!-- ═══════════════ 4 ═══════════════ -->
+<section id="s4">
+  <h2><span class="num">04</span>ธุรกิจที่สอง: เครื่องยนต์ที่ตลาดจ่ายพรีเมียมให้</h2>
+  <p class="sub">โฆษณา · ค่าสมาชิก · marketplace · fulfillment services</p>
+
+  <figure>
+    <div class="chart-card" id="c3">
+      <p class="chart-title">อัตราเติบโต YoY ไตรมาส Q2 FY27</p>
+      <p class="chart-sub">ธุรกิจมาร์จิ้นสูงเทียบกับยอดขายรวมทั้งบริษัท · หน่วย %</p>
+      <svg class="chart-svg" viewBox="0 0 720 288" role="img" aria-label="แผนภูมิแท่งอัตราเติบโตของธุรกิจมาร์จิ้นสูงเทียบยอดขายรวม"></svg>
+      <figcaption>ยอดขายทั้งบริษัทโต 5.9% แต่ธุรกิจที่ทำกำไรต่อดอลลาร์ได้สูงกว่ามากโตในระดับ 17–52% — นี่คือ mix shift ที่ทำให้กำไรโตเร็วกว่ารายได้หลายเท่า</figcaption>
+      <details class="tv"><summary>ดูเป็นตาราง</summary>
+        <div class="tscroll"><table class="compact">
+          <thead><tr><th>ธุรกิจ</th><th class="n">เติบโต YoY</th></tr></thead>
+          <tbody>
+            <tr><td>Marketplace (สหรัฐ)</td><td class="n">+52%</td></tr>
+            <tr><td>Walmart Connect (ไม่รวม VIZIO)</td><td class="n">+43%</td></tr>
+            <tr><td>โฆษณาทั่วโลก</td><td class="n">+38%</td></tr>
+            <tr><td>eCommerce ทั่วโลก</td><td class="n">+23%</td></tr>
+            <tr><td>ค่าสมาชิกทั่วโลก</td><td class="n">+17%</td></tr>
+            <tr><td>ยอดขายรวมทั้งบริษัท</td><td class="n">+5.9%</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+    </div>
+  </figure>
+
+  <p>ธุรกิจโฆษณาของ Walmart ทำรายได้ <strong>$6.4 พันล้านในปีงบ FY26</strong> เติบโต 46% · ไตรมาสนี้ยังโต 38% ทั่วโลกบนฐานที่ใหญ่ขึ้นแล้ว โดยเฉพาะ Walmart Connect ในสหรัฐที่ +43% (ไม่รวม VIZIO) และบริษัทเพิ่งซื้อกิจการ <strong>Vibe</strong> เพื่อเปิดตลาดผู้ลงโฆษณารายเล็กและกลางที่เดิมเข้าไม่ถึง</p>
+
+  <p>ฝั่งสมาชิก — ค่าสมาชิกทั่วโลกโต 17% ทำสถิติสูงสุด · Walmart+ ทำครึ่งปีแรกดีที่สุดในประวัติศาสตร์ของโปรแกรม และเพิ่งเปิดตัวในแคนาดา · ตัวเลขที่บริษัทเน้นคือ <strong>สมาชิกใช้จ่ายมากกว่าคนที่ไม่ใช่สมาชิกราว 4 เท่า</strong></p>
+
+  <blockquote>
+    “…ถ้าดูตัวขับเคลื่อนกำไรของเรา <strong>เกือบครึ่งหนึ่งของการเติบโตมาจากค่าสมาชิก โฆษณา และ marketplace</strong> และเราคาดว่าจะเป็นแบบนี้ต่อไป”
+    <cite>John David Rainey, CFO — Q2 FY27 earnings call (แปลจากต้นฉบับ)</cite>
+  </blockquote>
+
+  <h3>จุดเปลี่ยนของเศรษฐศาสตร์ eCommerce</h3>
+  <p>ครึ่งปีแรก FY27 ธุรกิจ eCommerce ในสหรัฐทำ <strong>incremental margin เป็นเลขสองหลักได้เป็นครั้งแรก</strong> จากที่แกว่งในกรอบเลขหลักเดียวสูงถึงสองหลักต่ำมาราวหกไตรมาส · CFO ระบุว่า incremental margin ของบริษัทกำลังโตในอัตรา <strong>สองเท่าของมาร์จิ้นรวม</strong></p>
+
+  <div class="tscroll">
+  <table>
+    <thead><tr><th>ตัวชี้วัดโครงสร้าง</th><th class="n">Q2 FY27</th><th>ความหมาย</th></tr></thead>
+    <tbody>
+      <tr><td>eCommerce เป็นสัดส่วนยอดขาย Walmart สหรัฐ</td><td class="n">&gt;23%</td><td>สองเท่าของเมื่อ 5 ปีก่อน</td></tr>
+      <tr><td>ออเดอร์ที่ส่งภายในวันเดียวหรือเร็วกว่า</td><td class="n">70%</td><td>ฐานของ fast delivery ที่คิดค่าบริการได้</td></tr>
+      <tr><td>fast delivery ที่ลูกค้ายอมจ่ายค่าส่ง</td><td class="n">37%</td><td>สูงสุดเป็นประวัติการณ์</td></tr>
+      <tr><td>marketplace ที่วิ่งผ่าน Walmart Fulfillment Services</td><td class="n">~50%</td><td>เพิ่มขึ้นราว 400bps YoY</td></tr>
+      <tr><td>ร้านสหรัฐที่มีระบบขนถ่ายอัตโนมัติ</td><td class="n">3,100</td><td>ต้นทุนขนส่งต่อหน่วยลดลง</td></tr>
+      <tr><td>ปริมาณ eCommerce ที่ผ่านศูนย์อัตโนมัติ</td><td class="n">&gt;50%</td><td>—</td></tr>
+      <tr><td>ตลาดสหรัฐที่ส่งได้ต่ำกว่า 30 นาที</td><td class="n">38</td><td>จำนวนหน่วยส่งใต้ 30 นาที เพิ่มเท่าตัว YoY</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>โครงสร้างนี้คือเหตุผลที่ตลาดเคยยอมจ่าย P/E 40 กว่าเท่าให้บริษัทค้าปลีก — เพราะกำไรส่วนเพิ่มไม่ได้มาจากการขายของถูกเพิ่มขึ้น แต่มาจากการขายพื้นที่โฆษณา ค่าสมาชิก และค่าบริการ fulfillment บนฐานลูกค้าเดิม</p>
+</section>
+
+<!-- ═══════════════ 5 ═══════════════ -->
+<section id="s5">
+  <h2><span class="num">05</span>ผลงานรายเซกเมนต์</h2>
+  <p class="sub">Walmart สหรัฐ · International · Sam's Club สหรัฐ</p>
+
+  <div class="tscroll">
+  <table>
+    <thead>
+      <tr><th>เซกเมนต์</th><th class="n">ยอดขาย</th><th class="n">เติบโต</th><th class="n">Operating income</th><th>ประเด็น</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Walmart สหรัฐ</strong></td>
+        <td class="n">$125.2B</td><td class="n">+3.5%</td><td class="n">$8.1B &nbsp;<span class="up">+20.6%</span></td>
+        <td>comp +2.6% · gross profit +158bps จากเงินคืนภาษี · opex เสียเปรียบ 72bps · eCommerce +24% ต่อเนื่องเป็นไตรมาสที่ 10 ที่โตเกิน 20%</td>
+      </tr>
+      <tr>
+        <td><strong>International</strong></td>
+        <td class="n">$35.2B</td><td class="n">+12.8%<br><span style="color:var(--muted);font-size:13px">+7.9% cc</span></td><td class="n">$1.4B &nbsp;<span class="up">+16.6%</span><br><span style="color:var(--muted);font-size:13px">+5.7% cc</span></td>
+        <td>จีน +9.7% cc นำ · eCommerce +19% สัดส่วนออนไลน์แตะ 30% · ค่าเงินช่วยยอดขาย $1.5B และกำไร $0.1B</td>
+      </tr>
+      <tr>
+        <td><strong>Sam's Club สหรัฐ</strong></td>
+        <td class="n">$25.7B</td><td class="n">+8.8%</td><td class="n">$0.7B &nbsp;<span class="up">+23.3%</span><br><span style="color:var(--muted);font-size:13px">adjusted</span></td>
+        <td>comp ไม่รวมน้ำมัน +4.4% · จำนวนครั้งซื้อ +7.0% แต่ยอดต่อบิล −2.5% · eCommerce +26% · ส่งจากคลับโตสามหลักหลังเปิดบริการส่งใน 1 ชม.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="call warn">
+    <span class="lab">อ่านตัวเลข International ให้ระวัง</span>
+    <p>ยอดขายที่รายงาน +12.8% แต่หักผลค่าเงินแล้วเหลือ <strong>+7.9%</strong> · กำไรที่รายงาน +16.6% หักค่าเงินแล้วเหลือ <strong>+5.7%</strong> — เกือบ 11 จุดของการเติบโตกำไรเป็นผลค่าเงินล้วน ๆ ซึ่งกลับทิศได้ทุกเมื่อ</p>
+  </div>
+
+  <p>ที่ Sam's Club จำนวนครั้งซื้อโตแรงถึง 7.0% แต่ยอดต่อบิลติดลบ 2.5% — รูปแบบเดียวกับ Walmart สหรัฐแต่ชัดกว่า คือคนมาบ่อยขึ้นแต่ซื้อต่อครั้งน้อยลง ซึ่งเป็นลายเซ็นของผู้บริโภคที่ระวังตัว</p>
+</section>
+
+<!-- ═══════════════ 6 ═══════════════ -->
+<section id="s6">
+  <h2><span class="num">06</span>สิ่งที่ Walmart บอกเราเรื่องผู้บริโภคสหรัฐ</h2>
+  <p class="sub">ยอดขาย Walmart สหรัฐไตรมาสเดียว $125.2 พันล้าน — คำพูดผู้บริหารเรื่องพฤติกรรมลูกค้าจึงเป็นข้อมูลมาโครในตัวมันเอง</p>
+
+  <ul class="plain">
+    <li><strong>ผู้บริโภคแยกเป็นสองขั้วชัดเจน</strong> — กลุ่มรายได้สูงยังใช้จ่ายอย่างมั่นใจในหลายหมวด ขณะที่กลุ่มรายได้น้อยถอยหลัง</li>
+    <li><strong>ราคาน้ำมันคือตัวแปรหลัก</strong> — CFO ระบุว่าเมื่อราคาน้ำมันทะลุ $4 มีผลเชิงจิตวิทยา และ<strong>เดือนมิถุนายนเห็นชัดที่สุด</strong>ว่าลูกค้าเริ่มเลือกตัดของบางอย่างออก ก่อนที่กรกฎาคมจะกลับมาแข็งขึ้น</li>
+    <li><strong>ไตรมาสก่อนมีตัวช่วย</strong> — comp 4.1% ของไตรมาส 1 ได้ประโยชน์จากเงินคืนภาษีของผู้บริโภค ซึ่งไม่มีในไตรมาส 2 (บริษัทยอมรับเอง)</li>
+    <li><strong>ของกินยังแข็ง ของใช้แผ่ว</strong> — กลุ่มอาหารโตระดับ mid single-digit สูงกว่าตลาดและได้ส่วนแบ่งเพิ่ม ขณะที่ general merchandise ชะลอลง</li>
+    <li><strong>ส่วนแบ่งตลาดที่ได้มาจากกลุ่มรายได้สูง</strong> — บริษัทระบุว่าสินค้าระดับพรีเมียมที่เพิ่มเข้ามาเป็นเหตุผลหนึ่งที่สินค้าคงคลังสูงขึ้น</li>
+  </ul>
+
+  <div class="call warn">
+    <span class="lab">ต้นทุนน้ำมันกัดกินกำไร</span>
+    <p>บริษัทระบุว่าปีนี้จะมีต้นทุนที่เกี่ยวกับน้ำมัน <strong>เพิ่มขึ้นกว่า $2 พันล้าน</strong> เหนือกว่าสมมติฐานเดิมตอนตั้ง guidance เดือนกุมภาพันธ์ — และยังปรับเป้ากำไรขึ้นได้ทั้งที่แบกต้นทุนก้อนนี้ · CFO บอกตรงว่า “จึงเห็นควรระมัดระวังโดยปรับขึ้นเพียงเล็กน้อย”</p>
+  </div>
+
+  <h3>ค่าใช้จ่ายดำเนินงานที่ควรจับตา</h3>
+  <p>Opex ของ Walmart สหรัฐโต 7% เสียเปรียบยอดขาย 72bps · ค่าแรงจริง ๆ <strong>ประหยัดลง</strong> จากเทคโนโลยีและระบบอัตโนมัติ แต่ถูกกลบด้วยสองอย่าง — ค่าเสื่อมราคาจาก capex ที่ทุ่มลงไป และค่าประกันตนเอง ซึ่ง <strong>ราวสองในสามของส่วนที่เพิ่มมาจากประกันสุขภาพกลุ่ม</strong> เพราะอัตราการลาออกของพนักงานลดลงมาก คนอยู่นานขึ้นจึงมีผู้เข้าแผนมากขึ้น — เป็นต้นทุนที่มาจากเรื่องดี แต่ก็ยังเป็นต้นทุน</p>
+</section>
+
+<!-- ═══════════════ 7 ═══════════════ -->
+<section id="s7">
+  <h2><span class="num">07</span>Valuation: ราคายังไม่ถูก แม้ร่วง 9%</h2>
+  <p class="sub">36.6 เท่าของกำไรที่บริษัทเองบอกว่าจะโต 6–9%</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">P/E ย้อนหลัง</div><div class="v">37.6×</div><div class="n">EPS ttm $2.76</div></div>
+    <div class="kpi"><div class="k">P/E บน guidance FY27</div><div class="v">36.6×</div><div class="n">EPS กลางช่วง $2.835</div></div>
+    <div class="kpi"><div class="k">PEG</div><div class="v">3.67</div><div class="n">ราคาต่อหน่วยการเติบโต</div></div>
+    <div class="kpi"><div class="k">Price / FCF</div><div class="v">61.2×</div><div class="n">จุดที่แพงที่สุด</div></div>
+    <div class="kpi"><div class="k">EV / EBITDA</div><div class="v">18.8×</div><div class="n">EV $888.6B</div></div>
+    <div class="kpi"><div class="k">ปันผล</div><div class="v">0.95%</div><div class="n">$0.99/หุ้น · โต 5.3%</div></div>
+  </div>
+
+  <p>ทั้งปี FY27 บริษัทชี้เป้า adjusted EPS ที่ $2.80–2.87 เทียบฐาน FY26 ที่ $2.64 — คิดเป็นการเติบโต <span class="flag est">คำนวณเอง</span> <strong>+6.1% ถึง +8.7%</strong> · ราคาปิด $103.84 หารด้วยกลางช่วง $2.835 ได้ <strong>36.6 เท่า</strong></p>
+
+  <figure>
+    <div class="chart-card" id="c5">
+      <p class="chart-title">P/E ย้อนหลังเทียบกลุ่มค้าปลีกสหรัฐ</p>
+      <p class="chart-sub">ข้อมูล ส.ค. 2569 · ดูวันที่อ้างอิงในตาราง</p>
+      <svg class="chart-svg" viewBox="0 0 720 208" role="img" aria-label="แผนภูมิแท่งเปรียบเทียบ P/E ของ COST, WMT, AMZN, TGT"></svg>
+      <figcaption>WMT ราคาใกล้ Amazon และห่างจาก Costco ไม่มาก แต่เป็น 2.4 เท่าของ Target — ตลาดจัดให้ WMT อยู่ในกลุ่ม “แพลตฟอร์ม” ไม่ใช่กลุ่ม “ห้าง”</figcaption>
+      <details class="tv"><summary>ดูเป็นตาราง</summary>
+        <div class="tscroll"><table class="compact">
+          <thead><tr><th>บริษัท</th><th class="n">P/E (ttm)</th><th>ณ วันที่</th></tr></thead>
+          <tbody>
+            <tr><td>Costco (COST)</td><td class="n">48.1</td><td>7 ส.ค. 2569</td></tr>
+            <tr><td>Walmart (WMT)</td><td class="n">37.6</td><td>20 ส.ค. 2569</td></tr>
+            <tr><td>Amazon (AMZN)</td><td class="n">36.2</td><td>19 ส.ค. 2569</td></tr>
+            <tr><td>Target (TGT)</td><td class="n">15.8</td><td>ปลาย ส.ค. 2569</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+    </div>
+  </figure>
+
+  <h3>ราคานี้คิดเผื่ออะไรไว้</h3>
+  <p>วิธีที่ตรงที่สุดคือถามกลับด้าน — ถ้าถือ 5 ปี ผลตอบแทนจะขึ้นกับสองตัวแปรเท่านั้น คือกำไรโตเท่าไหร่ และตลาดยอมจ่ายกี่เท่าตอนขาย</p>
+
+  <figure>
+    <div class="chart-card" id="c4">
+      <p class="chart-title">ผลตอบแทนต่อปี 5 ปี ตามระดับ P/E ตอนขาย</p>
+      <p class="chart-sub">สมมติกำไรโต 11.84% ต่อปี (ค่าคาดการณ์ตลาด 3 ปี ต่อขยายเป็น 5 ปี) · ไม่รวมปันผล ~0.95%/ปี</p>
+      <svg class="chart-svg" viewBox="0 0 720 208" role="img" aria-label="แผนภูมิแท่งสองทิศแสดงผลตอบแทนต่อปีตามระดับ P/E ตอนขาย"></svg>
+      <figcaption><span class="flag est">คำนวณเอง</span> ตารางความไว ไม่ใช่การพยากรณ์ · สมมติฐาน EPS ปลายทาง $4.96 จากฐาน $2.835 · เส้นแบ่งได้–เสียอยู่ราว <strong>P/E 20 เท่า</strong></figcaption>
+      <details class="tv"><summary>ดูเป็นตาราง</summary>
+        <div class="tscroll"><table class="compact">
+          <thead><tr><th>P/E ตอนขาย</th><th class="n">ราคาปลายทาง</th><th class="n">ผลตอบแทน/ปี</th><th class="n">รวมปันผล</th></tr></thead>
+          <tbody>
+            <tr><td>35× (ไม่หด)</td><td class="n">$173.6</td><td class="n">+10.8%</td><td class="n">~+11.8%</td></tr>
+            <tr><td>30×</td><td class="n">$148.8</td><td class="n">+7.5%</td><td class="n">~+8.5%</td></tr>
+            <tr><td>25×</td><td class="n">$124.0</td><td class="n">+3.6%</td><td class="n">~+4.6%</td></tr>
+            <tr><td>20×</td><td class="n">$99.2</td><td class="n">−0.9%</td><td class="n">~+0.1%</td></tr>
+          </tbody>
+        </table></div>
+      </details>
+    </div>
+  </figure>
+
+  <div class="call">
+    <span class="lab">แก่นของการตัดสินใจ</span>
+    <p>ที่ราคานี้ <strong>multiple เป็นตัวแบกผลตอบแทน ไม่ใช่กำไร</strong> · ต่อให้กำไรโตได้ตามที่ตลาดคาด 11.8% ต่อปีจริง ถ้า multiple หดจาก 36.6 เหลือ 25 เท่า ผลตอบแทนจะเหลือราว 4.6% ต่อปีรวมปันผล ซึ่งแพ้พันธบัตร · คนที่ซื้อที่ราคานี้กำลังเดิมพันว่า mix shift ไปหาโฆษณาและค่าสมาชิกจะทำให้ตลาดยอมจ่ายพรีเมียมนี้ต่อไปอีกหลายปี</p>
+  </div>
+
+  <p><strong>ราคาเป้าหมายนักวิเคราะห์</strong> — ค่าเฉลี่ย $132.79 จาก 42 ราย คำแนะนำรวมเป็น Buy · ก่อนงบออกค่าเฉลี่ยอยู่ที่ $137.97 แปลว่ามีการปรับลดลงมาบ้างแล้ว · รายที่ระบุได้: Jefferies และ DA Davidson $150, Morgan Stanley $140, RBC $137, Guggenheim $135 (ลดจาก $137) <span class="flag est">คำนวณเอง</span> เป้าเฉลี่ยห่างจากราคาปัจจุบัน +27.9%</p>
+  <p style="color:var(--muted);font-size:14px">⚠️ เป้าหมายเหล่านี้ส่วนใหญ่ตั้งก่อนหรือระหว่างวันที่หุ้นร่วง จึงยังไม่สะท้อนการปรับหลังงบทั้งหมด</p>
+</section>
+
+<!-- ═══════════════ 8 ═══════════════ -->
+<section id="s8">
+  <h2><span class="num">08</span>กระแสเงินสดและการจัดสรรทุน</h2>
+  <p class="sub">จุดที่งบสวยน้อยที่สุด</p>
+
+  <div class="tscroll">
+  <table>
+    <thead><tr><th>รายการ</th><th class="n">Q2 FY27 (สะสม)</th><th class="n">เทียบปีก่อน</th><th>อ่านว่าอย่างไร</th></tr></thead>
+    <tbody>
+      <tr><td>กระแสเงินสดจากการดำเนินงาน</td><td class="n">$19.7B</td><td class="n"><span class="up">+$1.4B</span></td><td>แข็งแรง</td></tr>
+      <tr><td>Free cash flow</td><td class="n">$5.5B</td><td class="n"><span class="down">−$1.4B</span></td><td>capex กินหมดและเกิน</td></tr>
+      <tr><td>ซื้อหุ้นคืน (สะสมปีนี้)</td><td class="n">$5.1B</td><td class="n">42.3 ล้านหุ้น</td><td>เหลือวงเงิน $25.1B จาก $30B</td></tr>
+      <tr><td>เงินสด</td><td class="n">$11.5B</td><td class="n">—</td><td>—</td></tr>
+      <tr><td>หนี้รวม (นิยามบริษัท)</td><td class="n">$57.2B</td><td class="n">—</td><td>D/E 0.70 คำนวณบนนิยามที่กว้างกว่า ดูหมายเหตุท้ายหัวข้อ</td></tr>
+      <tr><td>สินค้าคงคลัง</td><td class="n">$61.6B</td><td class="n"><span class="down">+6.7%</span></td><td>โตเร็วกว่ายอดขาย</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>บริษัทปรับ capex ขึ้นจาก ~3.5% เป็น <strong>~4.0% ของยอดขาย</strong> · <span class="flag est">คำนวณเอง</span> บนยอดขาย FY27 ที่คาดไว้ราว $735–742 พันล้าน (ฐาน FY26 $706.4B โต 4–5%) คิดเป็น capex ราว <strong>$29–30 พันล้าน</strong> · FCF ครึ่งปีลดลง $1.4B แล้ว แต่บริษัทยังยืนยันว่า<strong>ทั้งปีจะโต FCF ได้เป็นเลขสองหลัก</strong> — ข้อนี้ต้องรอดูจริงในไตรมาส 4</p>
+
+  <p>สินค้าคงคลังโต 6.7% เร็วกว่ายอดขาย 5.9% · ผู้บริหารระบุว่าหมวดสินค้าส่วนใหญ่โตแค่ 1–4% ส่วนที่สูงคือของบริโภคซึ่งหมุนเร็ว บวกต้นทุนน้ำมันที่แพงขึ้นและสินค้าพรีเมียมที่เพิ่มเข้ามา · ไม่มีสัญญาณ markdown risk ที่ชัดเจน แต่เป็นรายการที่ต้องเช็กซ้ำไตรมาสหน้า</p>
+
+  <p><strong>ผลตอบแทนต่อทุน</strong> — ROE 22.3% · ROIC 14.9% · ROA 7.1% (บริษัทรายงาน ROA 8.0% และ ROI 15.4% ตามนิยามของตัวเอง) · ตัวเลขระดับนี้ดีสำหรับธุรกิจค้าปลีก และเป็นเหตุผลที่ตลาดยอมจ่ายพรีเมียม</p>
+  <p style="color:var(--muted);font-size:14px">⚠️ ตัวเลขหนี้รวมต่างกันตามแหล่ง — งบบริษัทระบุ $57.2B ขณะที่ผู้ให้บริการข้อมูลบางรายระบุ $73.8B เพราะรวมภาระตามสัญญาเช่าดำเนินงานต่างกัน</p>
+</section>
+
+<!-- ═══════════════ 9 ═══════════════ -->
+<section id="s9">
+  <h2><span class="num">09</span>ธีสิสสองด้าน</h2>
+  <p class="sub">สิ่งที่ต้องเชื่อถึงจะถือ กับ สิ่งที่จะทำให้ธีสิสพัง</p>
+
+  <div class="bb">
+    <div class="bb-col">
+      <h3><i class="dot" style="background:var(--series-1)"></i>เหตุผลที่จะถือ</h3>
+      <p class="cnt">ธีสิส: Walmart ไม่ใช่ห้างอีกแล้ว</p>
+      <ul>
+        <li><b>กำไรโต 4 เท่าของยอดขาย</b> — comp 2.6% แต่ OI แท้จริงโต ~9.9% ระดับที่ CFO บอกว่าไม่เคยทำได้มาสองทศวรรษ</li>
+        <li><b>เกือบครึ่งของการเติบโตกำไร</b>มาจากโฆษณา ค่าสมาชิก marketplace ซึ่งโต 17–52% บนมาร์จิ้นที่สูงกว่าการขายของมาก</li>
+        <li><b>จำนวนครั้งซื้อไม่ลดเลย</b> — ลูกค้าไม่ได้หนีไปไหน ที่ลดคือมูลค่าต่อบิลจากเงินเฟ้อที่หายและราคาที่บริษัทลดเอง</li>
+        <li><b>eCommerce กำไรแล้ว</b> — incremental margin เป็นเลขสองหลักครั้งแรกในครึ่งปีแรก และโตเร็วกว่ามาร์จิ้นรวมสองเท่า</li>
+        <li><b>เงินคืนภาษีเป็นอาวุธ</b> — ได้เงินฟรี $2.9B เอาไปทุบราคาแย่งส่วนแบ่งจากคู่แข่งที่ไม่มีกระสุนแบบเดียวกัน</li>
+        <li><b>ยากดดัน comp เป็นแค่ตัวเลข</b> — บริษัทยืนยันว่ากระทบเฉพาะบรรทัดยอดขาย ไม่กระทบกำไรของหมวดนี้ และจะ lap ในเดือน ม.ค. 2570</li>
+      </ul>
+    </div>
+    <div class="bb-col">
+      <h3><i class="dot" style="background:var(--critical)"></i>เหตุผลที่จะไม่ถือ</h3>
+      <p class="cnt">ธีสิส: ราคาคิดเผื่อความสมบูรณ์แบบไว้แล้ว</p>
+      <ul>
+        <li><b>36.6 เท่า สำหรับกำไรที่โต 6–9%</b> — PEG 3.67 และ Price/FCF 61 เท่า ไม่เหลือที่ให้ผิดพลาด</li>
+        <li><b>ปีหน้าไม่มีเงินคืนภาษีแล้ว</b> — CFO พูดเอง ว่าการจะ lap EPS ที่โต 19% ปีนี้ “จะเป็นเรื่องท้าทาย”</li>
+        <li><b>ยอดต่อบิลโตต่ำกว่าเงินเฟ้อสองไตรมาสติด</b> ตามที่นักวิเคราะห์ Barclays ตั้งข้อสังเกตในการประชุม — และผู้บริหารเลี่ยงที่จะตอบคำถามเรื่อง mix ตะกร้าโดยตรง</li>
+        <li><b>ยอดขายหน้าร้านติดลบ</b>ต่อเนื่องตั้งแต่ปลายปีก่อน แม้จะอธิบายได้ด้วยนิยามการนับก็ตาม</li>
+        <li><b>FCF ลดลง $1.4B</b> ขณะที่ capex ถูกปรับขึ้นเป็น ~4% ของยอดขาย — คำมั่นว่า FCF โตสองหลักทั้งปียังไม่พิสูจน์</li>
+        <li><b>ต้นทุนน้ำมันเพิ่ม $2B+</b> และผู้บริโภครายได้น้อยกำลังถอย ซึ่งเป็นฐานลูกค้าหลักของบริษัท</li>
+        <li><b>ความเสี่ยงทางกฎหมายที่ยังไม่จบ</b> — มีการฟ้องแบบกลุ่มโดยผู้บริโภคที่อ้างว่าห้างผลักภาระภาษีศุลกากรมาให้ จึงควรคืนเงินให้ลูกค้า</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="call warn">
+    <span class="lab">ความเสี่ยงที่ประเมินยากที่สุด</span>
+    <p>ภาษีศุลกากรถูกตั้งขึ้นใหม่ภายใต้อำนาจทางกฎหมายอื่นหลัง IEEPA ถูกตีตก · นักวิเคราะห์ Evercore ถามตรงว่าอัตราใหม่สูงหรือต่ำกว่าเดิม CFO ตอบเพียงว่า <strong>“สมมติฐานของเราคืออัตราเท่าที่เห็นอยู่วันนี้”</strong> โดยไม่ตอบคำถามที่ถูกถาม — เท่ากับ guidance ทั้งปีตั้งอยู่บนสมมติฐานที่บริษัทเองก็ควบคุมไม่ได้</p>
+  </div>
+</section>
+
+<!-- ═══════════════ 10 ═══════════════ -->
+<section id="s10">
+  <h2><span class="num">10</span>ปฏิทินและตัวชี้วัดที่ต้องเฝ้า</h2>
+
+  <div class="tscroll">
+  <table>
+    <thead><tr><th>เมื่อไหร่</th><th>เหตุการณ์</th><th>ตัวเลขที่ต้องดู</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>พ.ย. 2569</strong></td><td>งบ Q3 FY27</td>
+        <td>comp สหรัฐเร่งขึ้นตามที่บริษัทสัญญาไว้ไหม (ควรเห็นผลของ rollback 11,000 รายการ) · Q2+Q3 รวมกันได้ ~10% ตามที่บอกไหม</td>
+      </tr>
+      <tr>
+        <td><strong>ก.พ. 2570</strong></td><td>ผลของ Big Billion Days ที่เลื่อนมา</td>
+        <td>แคมเปญ Flipkart ย้ายจาก Q3 มา Q4 กดยอดขาย Q3 กว่า 100bps แล้ว<strong>ต้องไปเพิ่มยอด Q4 ในขนาดใกล้เคียงกัน</strong> — ถ้างบ Q4 ไม่เห็นส่วนนี้กลับมา แปลว่าไม่ใช่เรื่องจังหวะเวลาจริง</td>
+      </tr>
+      <tr>
+        <td><strong>ก.พ. 2570</strong></td><td>งบ Q4 FY27 + guidance FY28</td>
+        <td>บทพิสูจน์ที่แท้จริง — ปีที่ไม่มีเงินคืนภาษีแล้ว บริษัทกล้าชี้เป้ากำไรโตเท่าไหร่</td>
+      </tr>
+      <tr>
+        <td><strong>ม.ค. 2570</strong></td><td>ครบรอบกฎ maximum fair price</td>
+        <td>แรงกด 125bps ควรหายไปจาก comp — ถ้าตัวเลขไม่เด้งกลับตามคาด แปลว่าปัญหาไม่ได้อยู่ที่ยา</td>
+      </tr>
+      <tr>
+        <td><strong>ทุกไตรมาส</strong></td><td>คุณภาพของการเติบโต</td>
+        <td>อัตราโตของโฆษณา (ต้องเกินอัตราโตของ eCommerce ต่อไป) · incremental margin ของ eCommerce สหรัฐ · ยอดต่อบิลเทียบเงินเฟ้อ</td>
+      </tr>
+      <tr>
+        <td><strong>ต่อเนื่อง</strong></td><td>ราคาน้ำมัน</td>
+        <td>CFO ระบุว่าถ้าน้ำมันลง = อัพไซด์ต่อประมาณการทันที</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>บทสรุป</h3>
+  <p>งบไตรมาสนี้เป็นงบที่ดีกว่าที่ราคาหุ้นสะท้อน — ธุรกิจแกนแข็งแรง จำนวนลูกค้าไม่หด และเครื่องยนต์มาร์จิ้นสูงกำลังเปลี่ยนโครงสร้างกำไรของบริษัทจริง ๆ · ตัวเลขสองบรรทัดที่ทำให้หุ้นร่วงอธิบายได้เกือบทั้งหมดด้วยกฎเกณฑ์เรื่องยา การเลื่อนแคมเปญของ Flipkart และการตัดสินใจของบริษัทเองที่จะเอาเงินก้อนพิเศษไปลดราคา</p>
+  <p>แต่ข้อสรุปนั้น<strong>ไม่ได้แปลว่าราคาถูก</strong> · 36.6 เท่าของกำไรที่โต 6–9% ยังคงเป็น 36.6 เท่าอยู่ดี และผลตอบแทนของคนที่ซื้อวันนี้ถูกกำหนดโดย multiple ตอนขายมากกว่าโดยผลประกอบการ · สองข้อนี้เป็นจริงพร้อมกันได้ และการตัดสินใจว่าจะทำอย่างไรกับมันขึ้นอยู่กับกรอบเวลา ความทนต่อการขาดทุนระหว่างทาง และมุมมองต่อ multiple ของแต่ละคน</p>
+</section>
+
+<!-- ═══════════════ SOURCES ═══════════════ -->
+<section id="src">
+  <h2><span class="num">—</span>แหล่งข้อมูล</h2>
+  <div class="src">
+    <p>ตัวเลขผลประกอบการและคำพูดผู้บริหารทั้งหมดมาจากเอกสารต้นทาง ไม่ใช่ข่าวสรุปต่อ</p>
+    <ol>
+      <li>Walmart Inc. — <em>Q2 FY27 Earnings Release</em>, 20 ส.ค. 2569 (corporate.walmart.com)</li>
+      <li>Walmart Inc. — <em>Q2 FY27 Earnings Call, Corrected Transcript</em>, FactSet CallStreet, 20 ส.ค. 2569 (20 หน้า)</li>
+      <li>Yahoo Finance — ราคาปิดและข้อมูลซื้อขาย WMT, 20 ส.ค. 2569</li>
+      <li>StockAnalysis.com — สถิติมูลค่าและอัตราส่วนทางการเงิน WMT / COST / TGT</li>
+      <li>MacroTrends — P/E ย้อนหลัง AMZN</li>
+      <li>Morgan Lewis, NRF, Flexport, BDO — บทวิเคราะห์คำตัดสิน IEEPA ของศาลสูงสหรัฐ 20 ก.พ. 2569 และกระบวนการคืนภาษี</li>
+      <li>PPC Land / Marketing Dive — ขนาดธุรกิจโฆษณา Walmart ปีงบ FY26 ($6.4B, +46%)</li>
+      <li>รายงานข่าวปฏิกิริยาตลาดและราคาเป้าหมายนักวิเคราะห์ — Yahoo Finance, Motley Fool, Schaeffer's, Benzinga</li>
+    </ol>
+    <p style="margin-top:18px;color:var(--muted)">⚠️ ข้อจำกัดที่ทราบ: ไม่สามารถดึงชุดข้อมูล P/E ย้อนหลังหลายปีของ WMT จากแหล่งอ้างอิงได้ (เซิร์ฟเวอร์ปฏิเสธการเข้าถึง) จึงไม่มีการอ้างค่าเฉลี่ย multiple ในอดีตที่ใดในเอกสารนี้ · การเปรียบเทียบ multiple ใช้ราคาในกรอบ 52 สัปดาห์ของตัวหุ้นเองและกลุ่มเทียบเคียงแทน</p>
+  </div>
+</section>
+
+<footer>
+  <p>จัดทำ 21 ส.ค. 2569 · ข้อมูลราคา ณ ปิดตลาด 20 ส.ค. 2569 · เอกสารเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function v(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  var NS="http://www.w3.org/2000/svg";
+
+  function el(tag,attrs,text){
+    var n=document.createElementNS(NS,tag);
+    for(var k in attrs){ n.setAttribute(k,attrs[k]); }
+    if(text!==undefined) n.textContent=text;
+    return n;
+  }
+  function barPath(x0,x1,y,h,r){
+    var d=(x1>=x0)?1:-1, rr=Math.min(r,Math.abs(x1-x0));
+    var e=x1-d*rr;
+    return "M"+x0+","+y+"L"+e+","+y+"Q"+x1+","+y+" "+x1+","+(y+rr)+
+           "L"+x1+","+(y+h-rr)+"Q"+x1+","+(y+h)+" "+e+","+(y+h)+"L"+x0+","+(y+h)+"Z";
+  }
+  function fmt(n){ return (n>=0?"+":"−")+Math.abs(n).toFixed(1)+"%"; }
+
+  function tipFor(card){
+    var t=card.querySelector(".tip");
+    if(!t){ t=document.createElement("div"); t.className="tip"; card.appendChild(t); }
+    return t;
+  }
+  function bindTip(card,rect,html){
+    var tip=tipFor(card);
+    function show(){
+      tip.innerHTML=html;
+      var cb=card.getBoundingClientRect(), rb=rect.getBoundingClientRect();
+      tip.style.left=Math.min(Math.max(rb.left-cb.left+rb.width/2,90),Math.max(cb.width-90,90))+"px";
+      tip.style.top=(rb.top-cb.top+rb.height/2)+"px";
+      tip.style.opacity="1";
+    }
+    function hide(){ tip.style.opacity="0"; }
+    rect.addEventListener("mouseenter",show);
+    rect.addEventListener("mouseleave",hide);
+    rect.setAttribute("tabindex","0");
+    rect.addEventListener("focus",show);
+    rect.addEventListener("blur",hide);
+  }
+
+  /* geometry per breakpoint — narrow puts the Thai label ABOVE its bar so it keeps full size */
+  function geo(card){
+    var narrow = card.clientWidth < 560;
+    return narrow
+      ? {narrow:true,  W:388, labelW:0,   padR:52, row:50, bar:16, fs:13,   fsv:13,   gap:17}
+      : {narrow:false, W:720, labelW:236, padR:54, row:40, bar:18, fs:13.5, fsv:13.5, gap:0};
+  }
+  function grid(svg,x,yTop,yBot,isZero){
+    svg.appendChild(el("line",{x1:x,y1:yTop,x2:x,y2:yBot,
+      stroke:(isZero?v("--axis"):v("--grid")),"stroke-width":1}));
+  }
+
+  /* ---------- horizontal bars, one measure ---------- */
+  function hbar(cardId,rows,opts){
+    opts=opts||{};
+    var card=document.getElementById(cardId), svg=card.querySelector("svg"), g=geo(card);
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var x0=g.labelW, xMax=g.W-g.padR;
+    var max=Math.max.apply(null,rows.map(function(r){return r.v;}));
+    var scale=(xMax-x0)/max;
+    var ink=v("--ink"), ink2=v("--ink-2");
+
+    (opts.ticks||[0,max/2,max]).forEach(function(t){
+      grid(svg,x0+t*scale,6,rows.length*g.row+6,t===0);
+    });
+
+    rows.forEach(function(r,i){
+      var y=6+i*g.row;
+      var by=g.narrow ? y+g.gap+4 : y+(g.row-g.bar)/2;
+      var color=r.deemph?v("--deemph"):v("--series-1");
+      if(g.narrow){
+        svg.appendChild(el("text",{x:0,y:y+11,"font-size":g.fs,fill:ink2},r.k));
+      }else{
+        svg.appendChild(el("text",{x:x0-14,y:by+g.bar/2+5,"text-anchor":"end","font-size":g.fs,fill:ink2},r.k));
+      }
+      svg.appendChild(el("path",{d:barPath(x0,x0+r.v*scale,by,g.bar,4),fill:color}));
+      svg.appendChild(el("text",{x:x0+r.v*scale+11,y:by+g.bar/2+5,"font-size":g.fsv,
+        "font-weight":650,fill:ink},r.lab||(r.v+"%")));
+      var hit=el("rect",{x:0,y:y,width:g.W,height:g.row,class:"hit"});
+      svg.appendChild(hit);
+      bindTip(card,hit,"<b>"+r.k+"</b><br>"+(r.tip||r.lab||(r.v+"%")));
+    });
+    svg.setAttribute("viewBox","0 0 "+g.W+" "+(rows.length*g.row+16));
+  }
+
+  /* ---------- horizontal stacked, 2 series ---------- */
+  function hstack(cardId,groups){
+    var card=document.getElementById(cardId), svg=card.querySelector("svg"), g=geo(card);
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var ROW=g.narrow?70:54, BAR=g.narrow?22:24;
+    var x0=g.labelW, xMax=g.W-(g.narrow?60:94);
+    var max=Math.max.apply(null,groups.map(function(q){return q.a+q.b;}));
+    var scale=(xMax-x0)/max;
+    var ink=v("--ink"), ink2=v("--ink-2"), s1=v("--series-1"), s2=v("--series-2");
+
+    [0,max/2,max].forEach(function(t){ grid(svg,x0+t*scale,6,groups.length*ROW+6,t===0); });
+
+    groups.forEach(function(q,i){
+      var y=8+i*ROW;
+      var by=g.narrow ? y+g.gap+8 : y+(ROW-BAR)/2-4;
+      var wa=q.a*scale, wb=q.b*scale;
+      if(g.narrow){
+        svg.appendChild(el("text",{x:0,y:y+12,"font-size":g.fs,fill:ink2},q.k));
+      }else{
+        svg.appendChild(el("text",{x:x0-14,y:by+BAR/2+5,"text-anchor":"end","font-size":g.fs,fill:ink2},q.k));
+      }
+      svg.appendChild(el("rect",{x:x0,y:by,width:Math.max(wa-2,1),height:BAR,fill:s1}));
+      svg.appendChild(el("path",{d:barPath(x0+wa,x0+wa+wb,by,BAR,4),fill:s2}));
+      if(wa>42) svg.appendChild(el("text",{x:x0+wa/2-1,y:by+BAR/2+5,"text-anchor":"middle",
+        "font-size":12.5,"font-weight":650,fill:"#ffffff"},q.a.toFixed(1)));
+      if(wb>42) svg.appendChild(el("text",{x:x0+wa+wb/2,y:by+BAR/2+5,"text-anchor":"middle",
+        "font-size":12.5,"font-weight":650,fill:"#ffffff"},q.b.toFixed(1)));
+      svg.appendChild(el("text",{x:x0+wa+wb+12,y:by+BAR/2+5,"font-size":g.fsv,
+        "font-weight":660,fill:ink},"= "+(q.a+q.b).toFixed(1)+"%"));
+      var hit=el("rect",{x:0,y:y-4,width:g.W,height:ROW,class:"hit"});
+      svg.appendChild(hit);
+      bindTip(card,hit,"<b>"+q.k+"</b><br>จำนวนครั้งซื้อ "+q.a.toFixed(1)+"% &middot; ยอดต่อบิล "+q.b.toFixed(1)+"%<br>รวม "+(q.a+q.b).toFixed(1)+"%");
+    });
+    svg.setAttribute("viewBox","0 0 "+g.W+" "+(groups.length*ROW+18));
+  }
+
+  /* ---------- diverging bars around zero ---------- */
+  function hdiv(cardId,rows){
+    var card=document.getElementById(cardId), svg=card.querySelector("svg"), g=geo(card);
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var x0=g.labelW, xMax=g.W-g.padR, span=xMax-x0;
+    var maxA=Math.max.apply(null,rows.map(function(r){return Math.abs(r.v);}));
+    var zero=x0+span*(g.narrow?0.16:0.20);
+    var sp=(xMax-zero)/maxA, sn=(zero-x0)/maxA;
+    var ink=v("--ink"), ink2=v("--ink-2"), pos=v("--pos"), neg=v("--neg");
+
+    svg.appendChild(el("line",{x1:zero,y1:6,x2:zero,y2:rows.length*g.row+6,
+      stroke:v("--axis"),"stroke-width":1}));
+    svg.appendChild(el("text",{x:zero,y:rows.length*g.row+24,"text-anchor":"middle",
+      "font-size":11.5,fill:v("--muted")},"0%"));
+
+    rows.forEach(function(r,i){
+      var y=6+i*g.row;
+      var by=g.narrow ? y+g.gap+4 : y+(g.row-g.bar)/2;
+      var end=zero+r.v*(r.v>=0?sp:sn);
+      if(g.narrow){
+        svg.appendChild(el("text",{x:0,y:y+11,"font-size":g.fs,fill:ink2},r.k));
+      }else{
+        svg.appendChild(el("text",{x:x0-14,y:by+g.bar/2+5,"text-anchor":"end","font-size":g.fs,fill:ink2},r.k));
+      }
+      svg.appendChild(el("path",{d:barPath(zero,end,by,g.bar,4),fill:(r.v>=0?pos:neg)}));
+      svg.appendChild(el("text",{x:(r.v>=0?end+11:end-11),y:by+g.bar/2+5,
+        "text-anchor":(r.v>=0?"start":"end"),"font-size":g.fsv,"font-weight":650,fill:ink},fmt(r.v)));
+      var hit=el("rect",{x:0,y:y,width:g.W,height:g.row,class:"hit"});
+      svg.appendChild(hit);
+      bindTip(card,hit,"<b>"+r.k+"</b><br>"+r.tip);
+    });
+    svg.setAttribute("viewBox","0 0 "+g.W+" "+(rows.length*g.row+34));
+  }
+
+  function drawAll(){
+    hbar("c1",[
+      {k:"Q2 รายงาน (adj, cc)",v:17.4,lab:"+17.4%",tip:"รวมประโยชน์จากเงินคืนภาษีศุลกากร"},
+      {k:"Q2 แท้จริง (หักเงินคืนภาษี)",v:9.9,lab:"+9.9%",tip:"หัก 750bps ตามที่ CFO ระบุ &middot; ปลายบนของ guidance 7–10%"},
+      {k:"Q2+Q3 เฉลี่ยต่อไตรมาส",v:10.0,lab:"+10.0%",tip:"ตัวเลขที่ CFO บอกให้ใช้ประเมินธุรกิจจริง"},
+      {k:"Q3 guidance (กลางช่วง)",v:3.0,lab:"+3.0%",tip:"ช่วง 2–4% &middot; ต่ำเพราะเอาเงินคืนภาษีไปลดราคา",deemph:true}
+    ],{ticks:[0,5,10,15]});
+
+    hstack("c2",[{k:"Q2 FY26",a:1.5,b:3.1},{k:"Q2 FY27",a:1.5,b:1.1}]);
+
+    hbar("c3",[
+      {k:"Marketplace (สหรัฐ)",v:52,lab:"+52%",tip:"~50% วิ่งผ่าน Walmart Fulfillment Services"},
+      {k:"Walmart Connect (ไม่รวม VIZIO)",v:43,lab:"+43%",tip:"ธุรกิจโฆษณาในสหรัฐ"},
+      {k:"โฆษณาทั่วโลก",v:38,lab:"+38%",tip:"FY26 ทำรายได้ $6.4B โต 46%"},
+      {k:"eCommerce ทั่วโลก",v:23,lab:"+23%",tip:"สหรัฐ +24% &middot; Sam&rsquo;s +26% &middot; Intl +19%"},
+      {k:"ค่าสมาชิกทั่วโลก",v:17,lab:"+17%",tip:"สมาชิกใช้จ่ายมากกว่าคนทั่วไปราว 4 เท่า"},
+      {k:"ยอดขายรวมทั้งบริษัท",v:5.9,lab:"+5.9%",tip:"+5.1% หักผลค่าเงิน",deemph:true}
+    ],{ticks:[0,20,40,60]});
+
+    hbar("c5",[
+      {k:"Costco (COST)",v:48.1,lab:"48.1×",tip:"ณ 7 ส.ค. 2569",deemph:true},
+      {k:"Walmart (WMT)",v:37.6,lab:"37.6×",tip:"ณ ปิดตลาด 20 ส.ค. 2569"},
+      {k:"Amazon (AMZN)",v:36.2,lab:"36.2×",tip:"ณ 19 ส.ค. 2569",deemph:true},
+      {k:"Target (TGT)",v:15.8,lab:"15.8×",tip:"ปลาย ส.ค. 2569",deemph:true}
+    ],{ticks:[0,25,50]});
+
+    hdiv("c4",[
+      {k:"ขายที่ 35× (multiple ไม่หด)",v:10.8,tip:"ราคาปลายทาง $173.6 &middot; รวมปันผล ~11.8%/ปี"},
+      {k:"ขายที่ 30×",v:7.5,tip:"ราคาปลายทาง $148.8 &middot; รวมปันผล ~8.5%/ปี"},
+      {k:"ขายที่ 25×",v:3.6,tip:"ราคาปลายทาง $124.0 &middot; รวมปันผล ~4.6%/ปี"},
+      {k:"ขายที่ 20×",v:-0.9,tip:"ราคาปลายทาง $99.2 &middot; รวมปันผล ~0.1%/ปี"}
+    ]);
+  }
+
+  drawAll();
+
+  var t=null, lastNarrow=null;
+  window.addEventListener("resize",function(){
+    var c=document.getElementById("c1");
+    var n=c.clientWidth<560;
+    if(n===lastNarrow) return;
+    lastNarrow=n;
+    clearTimeout(t); t=setTimeout(drawAll,120);
+  });
+  if(window.matchMedia){
+    var mq=window.matchMedia("(prefers-color-scheme: dark)");
+    if(mq.addEventListener) mq.addEventListener("change",drawAll);
+  }
+  new MutationObserver(drawAll).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+})();
+</script>
+</body>
+</html>
